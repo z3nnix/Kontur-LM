@@ -17,23 +17,30 @@
 Смесь `задано`:
 
 ```text
-70%  системный и прикладной код:
-     C, C++, Go, x86_64/RISC-V asm, Python, Wren/Lua, Makefile/CMake/ld-скрипты, …
-20%  англоязычные мануалы / RFC
-10%  технический русский
+70%  код (системный и прикладной):
+     C, C++, Go, Rust, x86_64/RISC-V asm, Python, shell, Makefile/CMake/ld-скрипты, …
+20%  техническая документация и рассуждения:
+     мануалы/RFC, fineweb-edu CS, peS2o, Q&A/StackExchange, GitHub Issues/PR, commitpackft,
+     связка неформальная постановка -> техрешение
+10%  русский язык:
+     технический + живой разговорный/диалоговый, блоги/форумы/баг-репорты (fineweb-2 rus_Cyrl), не только энциклопедии
 ```
 
 Корпус фильтруется как основной (см. [data.md](data.md)). Размер корпуса токенизатора фиксируется в реализации; `оценка`.
 
-## 64 спецтокена
+## 64 спецтокена: named прибиты `0..31`, reserved `32..63`
 
-Блок зарезервирован. Используемые (остальные - запас):
+Блок из **64** зарезервирован. **Все named-спецтокены жёстко прибиты в начало словаря в фиксированном порядке, `assert token_to_id(sp)==i`, IDs `0..N-1`, N≤32; не смещаются при пересборке BPE.** Остаток до 64 добивается `<|reserved_NN|>` (`32..63`), запас на будущее без перенумерации. `задано`
 
+- **Служебные (control):** `<|pad|>`, `<|unk|>`, `<|bos|>`, `<|eos|>`, `<|endoftext|>`.
 - **FIM:** `<|fim_prefix|>`, `<|fim_middle|>`, `<|fim_suffix|>`.
-- **Телеграф** ([agent/telegraf.md](../agent/telegraf.md)): `<|think|>`,`<|/think|>`, `<|grep|>`,`<|/grep|>`, `<|peek|>`,`<|/peek|>`, `<|patch|>`,`<|/patch|>`, `<|build|>`,`<|/build|>`, + маркеры полей/результатов; grammar-спецтокены для FSM.
-- **Служебные:** `<|endoftext|>`, `<|pad|>`, `<|unk|>`(не используется byte-level, запас), `<|bos|>`, `<|eos|>`, tool-result канал, sandbox-маркеры.
+- **Телеграф** ([agent/telegraf.md](../agent/telegraf.md)): `<|think|>`,`<|/think|>`, `<|grep|>`,`<|/grep|>`, `<|peek|>`,`<|/peek|>`, `<|patch|>`,`<|/patch|>`, `<|build|>`,`<|/build|>`, `<|tool_result|>`,`<|/tool_result|>`, **`<|error|>`,`<|ok|>`**; grammar-спецтокены для FSM.
+- **Reserved:** `<|reserved_NN|>` `32..63`.
+(`<|unk|>` зарезервирован; byte-level BPE `unk=None`.) 
 
-Точный список фиксируется в реализации `kontur-tok` + грамматике Телеграфа. `задано`
+**`tok_version`.** `tok_version = SHA-256(canonical vocab (id→token, по id) + vocab_size + список спецтокенов + версия kontur-tok)`. Пишется в **`manifest.json`** шардов и в **checkpoint**; **при загрузке шардов в `checkpoint.py` сверяется** checkpoint↔токенизатор↔shard-manifest; **mismatch → ошибка**, не молчаливый resume. `задано`
+
+Точный ordered-список фиксирован в `kontur-core/src/kontur_tok.py` (`SPECIAL_TOKENS`, `NAMED`, `PIN_MAX=32`, `SPECIAL_TOTAL=64`) + грамматике Телеграфа. `задано`
 
 ## Предтокенизация и шарды
 

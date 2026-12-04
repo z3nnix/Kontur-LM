@@ -6,13 +6,22 @@
 
 Основная фаза-2 (структура `задано`, точные пропорции `требует эксперимента`):
 
+**Смесь `code 0.70 / tech_docs_reasoning 0.20 / russian 0.10`** (`assemble_mix`, доли нормализуются/клампятся/перемешиваются). Отфильтрованные + дедуп. `задано`
+
 ```text
-код (отфильтрованный, дедуп)            основа
-+ синтетические разборы алгоритмов/архитектуры
-+ синтетические патчи/решения (sequence-level distillation, см. distillation.md)
-+ траектории агента Телеграф (позже SFT; см. sft.md)
-+ доки/RFC/мануалы (внутри tokenizer-смеси 20%; в pretrain по решению)
+70% code:
+   C, C++, Go, Rust, Python, shell, Makefile, CMake, x86_64/RISC-V asm, …
+   the-stack-v2-dedup / starcoderdata (строго языки; отсев minified/generated + lockfiles; license) + commitpackft (правка->дифф)
+20% tech_docs_reasoning:
+   техдоки (RFC, man, fineweb-edu CS, peS2o) + рассуждения/Q&A (StackExchange, GitHub Issues/PR, commitpackft)
+   + неформальная постановка -> техрешение; синтетические разборы; синтетические патчи (distillation.md); траектории Телеграф (позже SFT)
+10% russian:
+   fineweb-2 rus_Cyrl; технический + живой разговорный/диалоговый; блоги/форумы/баг-репорты
 ```
+
+**Источники подтверждаются в Colab** (имена/split/config/поля/license HF `datasets`, `streaming=True`); см. `kontur-core/data_streaming.yaml`. `VERIFY_IN_COLAB`.
+
+**Два режима пайплайна:** `local` (рекурсивно локальные директории; smoke + сборка словаря; исключение бинарников/`.git`/сборочных артефактов/lockfiles; gzip+man) и `streaming` (HF `datasets streaming=True`, без скачивания всего; `interleave` 70/20/10; одна команда; выгрузка шардов + manifest + kontur-tok + checkpoints на Google Drive). Выход одинаковый: filtering→`kontur-tok`→uint16-`.bin`→manifest→`read_batch`, holdout отдельно, `tok_version`. `kontur-core/src/corpus.py`, `kontur-core/src/kontur_tok.py`, `kontur-core/src/corpus_streaming.py`.
 
 Фаза-1 smoke 0.3B: 5B токенов чистого bf16-прогона (сходимость GDN-2 + μP), затем STE. `задано`
 

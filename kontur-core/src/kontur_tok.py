@@ -1,4 +1,6 @@
 import argparse
+import hashlib
+import json
 import os
 
 import numpy as np
@@ -8,23 +10,26 @@ from tokenizers.models import BPE
 from tokenizers.pre_tokenizers import ByteLevel
 from tokenizers.trainers import BpeTrainer
 
+from corpus import iter_source_files, read_text
+
 VOCAB_SIZE = 32768
-N_SPECIAL = 64
+PIN_MAX = 32
+SPECIAL_TOTAL = 64
 SHARD_TOKENS = 1_000_000
 
-_CONTROL = [
+CONTROL = [
 	"<|pad|>",
 	"<|unk|>",
 	"<|bos|>",
 	"<|eos|>",
 	"<|endoftext|>",
 ]
-_FIM = [
+FIM = [
 	"<|fim_prefix|>",
 	"<|fim_middle|>",
 	"<|fim_suffix|>",
 ]
-_TELEGRAPH = [
+TELEGRAPH = [
 	"<|think|>",
 	"<|/think|>",
 	"<|grep|>",
@@ -37,49 +42,17 @@ _TELEGRAPH = [
 	"<|/build|>",
 	"<|tool_result|>",
 	"<|/tool_result|>",
+	"<|error|>",
+	"<|ok|>",
 ]
+NAMED = CONTROL + FIM + TELEGRAPH
 
 def _special_tokens():
-	named = _CONTROL + _FIM + _TELEGRAPH
-	reserved = ["<|reserved_%02d|>" % i for i in range(N_SPECIAL - len(named))]
-	return named + reserved
+	assert len(NAMED) <= PIN_MAX, len(NAMED)
+	reserved = ["<|reserved_%02d|>" % (len(NAMED) + i) for i in range(SPECIAL_TOTAL - len(NAMED))]
+	return NAMED + reserved
 
 SPECIAL_TOKENS = _special_tokens()
-
-SKIP_DIRS = {".git", ".venv", "__pycache__", ".pytest_cache", "node_modules", "target", "dist", "build"}
-CODE_EXTS = {
-	".c", ".h", ".cc", ".cpp", ".hpp", ".cxx", ".hxx", ".cu", ".cuh",
-	".go", ".rs", ".py", ".lua", ".wren", ".s", ".asm",
-	".md", ".txt", ".rst", ".json", ".toml", ".yaml", ".yml",
-	".mk", ".cmake", ".sh", ".ld", ".lds", ".mk", ".make",
-	"Makefile", "CMakeLists.txt",
-}
-
-def _is_text_file(name):
-	base = os.path.basename(name)
-	if base in CODE_EXTS:
-		return True
-	_, ext = os.path.splitext(name)
-	return ext.lower() in CODE_EXTS
-
-def _iter_corpus_files(roots):
-	for root in roots:
-		if os.path.isfile(root):
-			yield root
-			continue
-		for dirpath, dirnames, filenames in os.walk(root):
-			dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
-			for name in sorted(filenames):
-				path = os.path.join(dirpath, name)
-				if _is_text_file(name):
-					yield path
-
-def _read_text(path):
-	try:
-		with open(path, "r", encoding="utf-8", errors="ignore") as f:
-			return f.read()
-	except OSError:
-		return ""
 
 def train_tokenizer(corpus_roots, out_path, vocab_size=VOCAB_SIZE):
 	tok = Tokenizer(BPE(unk_token=None))
@@ -93,8 +66,8 @@ def train_tokenizer(corpus_roots, out_path, vocab_size=VOCAB_SIZE):
 	)
 
 	def gen():
-		for path in _iter_corpus_files(corpus_roots):
-			text = _read_text(path)
+		for path in iter_source_files(corpus_roots):
+			text = read_text(path)
 			if text:
 				yield text
 
@@ -106,8 +79,19 @@ def train_tokenizer(corpus_roots, out_path, vocab_size=VOCAB_SIZE):
 def encode(tok, text):
 	return tok.encode(text, add_special_tokens=False).ids
 
-def pack_shards(tok, corpus_roots, out_dir, shard_tokens=SHARD_TOKENS):
+def pack_shards(tok, corpus_roots, out_dir, shard_tokens=SHARD_TOKENS, manifest_path=None):
+	def gen():
+		for path in iter_source_files(corpus_roots):
+			text = read_text(path)
+			if text:
+				yield text
+
+	return pack_shards_from_iterator(tok, gen(), out_dir, shard_tokens=shard_tokens, manifest_path=manifest_path)
+
+def pack_shards_from_iterator(tok, texts, out_dir, shard_tokens=SHARD_TOKENS, manifest_path=None):
 	os.makedirs(out_dir, exist_ok=True)
+	version = tok_version(tok)
+	n_vocab = tok.get_vocab_size()
 	buf = np.empty(0, dtype=np.uint16)
 	shard_idx = 0
 	total = 0
@@ -118,8 +102,7 @@ def pack_shards(tok, corpus_roots, out_dir, shard_tokens=SHARD_TOKENS):
 		arr.tofile(path)
 		return path
 
-	for path in _iter_corpus_files(corpus_roots):
-		text = _read_text(path)
+	for text in texts:
 		if not text:
 			continue
 		ids = np.array(encode(tok, text), dtype=np.uint16)
@@ -133,7 +116,20 @@ def pack_shards(tok, corpus_roots, out_dir, shard_tokens=SHARD_TOKENS):
 	if len(buf) > 0:
 		paths.append(flush(buf, shard_idx))
 
-	return {"shards": paths, "total_tokens": total, "n_shards": len(paths)}
+	manifest = {
+		"n_vocab": n_vocab,
+		"tok_version": version,
+		"special_total": SPECIAL_TOTAL,
+		"dtype": "uint16",
+		"shard_tokens": shard_tokens,
+		"n_shards": len(paths),
+		"total_tokens": total,
+		"shards": [os.path.basename(p) for p in paths],
+	}
+	mpath = manifest_path or os.path.join(out_dir, "manifest.json")
+	with open(mpath, "w", encoding="utf-8") as f:
+		json.dump(manifest, f, ensure_ascii=False, indent=2)
+	return {"shards": paths, "total_tokens": total, "n_shards": len(paths), "tok_version": version, "manifest": mpath}
 
 def verify_roundtrip(tok, samples):
 	for s in samples:
@@ -142,9 +138,29 @@ def verify_roundtrip(tok, samples):
 		assert back == s, "roundtrip mismatch: %r -> %r" % (s, back)
 
 def verify_special_tokens(tok):
-	for sp in SPECIAL_TOKENS:
-		assert tok.token_to_id(sp) is not None, "missing special token %s" % sp
-	assert len(SPECIAL_TOKENS) == N_SPECIAL, len(SPECIAL_TOKENS)
+	for i, sp in enumerate(SPECIAL_TOKENS):
+		tid = tok.token_to_id(sp)
+		assert tid is not None, "missing special token %s" % sp
+		assert tid == i, "special token %s has id %s, expected %d" % (sp, tid, i)
+	assert len(SPECIAL_TOKENS) == SPECIAL_TOTAL, len(SPECIAL_TOKENS)
+	assert len(NAMED) <= PIN_MAX
+	for sp in NAMED:
+		assert tok.token_to_id(sp) < PIN_MAX, "named special %s not pinned < %d" % (sp, PIN_MAX)
+
+def tok_version(tok):
+	vocab = sorted(tok.get_vocab().items(), key=lambda kv: kv[1])
+	canonical = "\n".join("%d\t%s" % (i, tok_str) for tok_str, i in vocab)
+	payload = str(tok.get_vocab_size()) + "\n" + canonical + "\n" + "\n".join(SPECIAL_TOKENS)
+	return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+def read_batch(shard_path, offset, seq_len, n_vocab=VOCAB_SIZE):
+	arr = np.fromfile(shard_path, dtype=np.uint16)
+	assert offset + seq_len + 1 <= arr.size, "offset+seq_len+1 exceeds shard"
+	window = arr[offset:offset + seq_len + 1].astype(np.int64)
+	assert int(window.max()) < n_vocab, "token id >= n_vocab"
+	inp = window[:-1]
+	tgt = window[1:]
+	return inp, tgt
 
 def main():
 	ap = argparse.ArgumentParser(prog="kontur-tok")
@@ -166,7 +182,7 @@ def main():
 	if args.cmd == "train":
 		tok = train_tokenizer(args.corpus, args.out, args.vocab_size)
 		verify_special_tokens(tok)
-		print("vocab_size=%d special=%d -> %s" % (tok.get_vocab_size(), len(SPECIAL_TOKENS), args.out))
+		print("vocab_size=%d named=%d special_total=%d tok_version=%s -> %s" % (tok.get_vocab_size(), len(NAMED), len(SPECIAL_TOKENS), tok_version(tok), args.out))
 	elif args.cmd == "pack":
 		tok = Tokenizer.from_file(args.tokenizer)
 		info = pack_shards(tok, args.corpus, args.out, args.shard_tokens)

@@ -1,0 +1,69 @@
+# kontur data pipeline - streaming mode (Google Colab, HF datasets streaming=True)
+# Verify dataset names / split / config (name) / text_field / lang_field / license in Colab.
+mode: streaming
+seed: 0
+shard_tokens: 1000000
+n_vocab: 32768
+holdout_frac: 0.02
+min_bytes: 64
+max_bytes: 1000000
+dedup: true
+license_filter: true
+exclude_minified_generated: true
+exclude_lockfiles: true
+hf_token_env: HF_TOKEN
+kontur_tok: /content/drive/MyDrive/kontur/kontur-tok.json
+output_dir: /content/drive/MyDrive/kontur/shards
+buffer_shuffle: 10000
+
+mix:
+  code: 0.70
+  tech_docs_reasoning: 0.20
+  russian: 0.10
+
+code_languages:
+  - c
+  - cpp
+  - go
+  - rust
+  - python
+  - shell
+  - makefile
+  - cmake
+
+sources:
+  code:
+    - dataset: bigcode/the-stack-v2-dedup   # VERIFY_IN_COLAB (or bigcode/starcoderdata); license field
+      split: train
+      text_field: content                   # VERIFY_IN_COLAB
+      lang_field: language                  # VERIFY_IN_COLAB (lang vs language)
+      license_field: licenses               # VERIFY_IN_COLAB
+    - dataset: bigcode/starcoderdata        # VERIFY_IN_COLAB
+      split: train
+      text_field: content
+      lang_field: language
+    - dataset: bigcode/commitpackft         # VERIFY_IN_COLAB; message->diff pairs
+      split: train
+      text_field: message                   # VERIFY_IN_COLAB
+  tech_docs_reasoning:
+    - dataset: HuggingFaceFW/fineweb-edu    # VERIFY_IN_COLAB; CS/engineering, edu-score
+      split: train
+      text_field: text
+    - dataset: allenai/peS2o                # VERIFY_IN_COLAB; technical papers section
+      split: train
+      text_field: text
+    - dataset: HuggingFaceFW/fineweb-edu    # placeholder slot for RFC / Linux man / docs mirror (local or HF)
+      split: train
+      text_field: text
+    - dataset: HuggingFaceFW/fineweb-edu    # placeholder slot for StackExchange (verify dataset name in Colab)
+      split: train
+      text_field: text
+    - dataset: HuggingFaceFW/fineweb-edu    # placeholder slot for GitHub Issues/PR (verify dataset name in Colab)
+      split: train
+      text_field: text
+  russian:
+    - dataset: HuggingFaceFW/fineweb-2      # VERIFY_IN_COLAB
+      name: rus_Cyrl                        # VERIFY_IN_COLAB config name
+      split: train
+      text_field: text
+      # technical + blogs + forums + bug reports + live conversational Russian

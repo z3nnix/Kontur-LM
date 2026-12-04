@@ -61,9 +61,12 @@ class KonturCore(nn.Module):
 		self.norm = RMSNorm(d_model, eps=norm_eps)
 		self.lm_head = nn.Linear(d_model, n_vocab, bias=False)
 
-	def forward(self, tokens, **kw):
+	def forward(self, tokens, use_checkpoint=False, **kw):
 		h = self.emb(tokens)
 		for block in self.blocks:
-			h = block(h, **kw)
+			if use_checkpoint and self.training:
+				h = torch.utils.checkpoint.checkpoint(lambda h: block(h, **kw), h, use_reentrant=False)
+			else:
+				h = block(h, **kw)
 		h = self.norm(h)
 		return self.lm_head(h)
