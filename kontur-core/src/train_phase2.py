@@ -1,0 +1,304 @@
+import argparse
+import glob
+import json
+import math
+import os
+import time
+
+import numpy as np
+import torch
+
+from fla.models.utils import Cache
+from tokenizers import Tokenizer
+
+from kontur_core import KonturCore
+from bitlinear import apply_bitlinear
+from mup import apply_muP_init, muP_param_groups
+from checkpoint import save_checkpoint, load_checkpoint, load_shard_manifest, assert_tok_version_match
+from kontur_tok import tok_version, VOCAB_SIZE
+
+def _list_shards(shard_dir):
+	shards = sorted(glob.glob(os.path.join(shard_dir, "shard_*.bin")))
+	if not shards:
+		raise FileNotFoundError("no shard_*.bin in %s" % shard_dir)
+	return shards
+
+def iterate_shards(shard_dir, seq_len, micro_batch, n_vocab, start_shard=0, start_offset=0):
+	shards = _list_shards(shard_dir)
+	block = seq_len * micro_batch
+	for si in range(start_shard, len(shards)):
+		arr = np.fromfile(shards[si], dtype=np.uint16)
+		off = start_offset if si == start_shard else 0
+		n = (arr.size - off - block - 1) // block
+		for b in range(n):
+			base = off + b * block
+			win = arr[base:base + block + 1].astype(np.int64)
+			if win.max(initial=0) >= n_vocab:
+				continue
+			inp = win[:block].reshape(micro_batch, seq_len)
+			tgt = win[1:block + 1].reshape(micro_batch, seq_len)
+			pos = base + block
+			yield si, pos, inp, tgt
+
+def _warmup_cosine(step, warmup, total, base_lr, end_lr):
+	if step < warmup:
+		return base_lr * (step + 1) / max(1, warmup)
+	prog = (step - warmup) / max(1, total - warmup)
+	prog = min(1.0, max(0.0, prog))
+	return end_lr + 0.5 * (base_lr - end_lr) * (1.0 + math.cos(math.pi * prog))
+
+def _state_norm(model):
+	if not model.blocks:
+		return 0.0
+	mixer = model.blocks[-1].mixer
+	dev = next(model.parameters()).device
+	seq = torch.zeros(1, 4, dtype=torch.long, device=dev)
+	with torch.no_grad():
+		h = model.emb(seq)
+		for b in model.blocks:
+			h = b(h)
+		_, _, past = mixer(model.blocks[-1].norm1(h), use_cache=True, past_key_values=Cache())
+	s = past[mixer.layer_idx]["recurrent_state"]
+	return float(torch.linalg.vector_norm(s.float()).item())
+
+def build_model(args, n_vocab):
+	model = KonturCore(n_vocab=n_vocab, d_model=args.d_model, n_layers=args.n_layers, n_heads=args.n_heads, d_head=args.d_head, d_ff=args.d_ff, allow_neg_eigval=args.allow_neg_eigval)
+	if args.bitlinear:
+		apply_bitlinear(model)
+	apply_muP_init(model)
+	return model
+
+def train(args):
+	dev = "cuda" if torch.cuda.is_available() else "cpu"
+	if dev != "cuda":
+		raise RuntimeError("Kontur-Core GatedDeltaNet2 requires CUDA; no CPU fallback")
+	torch.manual_seed(args.seed)
+
+	tok = Tokenizer.from_file(args.kontur_tok)
+	n_vocab = tok.get_vocab_size()
+	version = tok_version(tok)
+	shard_manifest = load_shard_manifest(args.shards)
+	assert_tok_version_match(version, shard_manifest=shard_manifest, tokenizer_tok_version=version)
+	if shard_manifest.get("n_vocab") != n_vocab:
+		raise ValueError("n_vocab mismatch: shard %s vs tokenizer %s" % (shard_manifest.get("n_vocab"), n_vocab))
+
+	model = build_model(args, n_vocab).to(dev)
+	param_groups = muP_param_groups(model, args.lr)
+	opt = torch.optim.AdamW(param_groups, betas=(args.b1, args.b2), weight_decay=args.weight_decay, foreach=False)
+
+	os.makedirs(args.out, exist_ok=True)
+	start_step = 0
+	start_shard = 0
+	start_offset = 0
+	tokens_done = 0
+	latest = os.path.join(args.out, "latest.pt")
+	if args.auto_resume and os.path.exists(latest):
+		meta = load_checkpoint(latest, model, opt, map_location=dev, require_tok_version=True, tokenizer_tok_version=version, shard_manifest=shard_manifest)
+		start_step = meta.get("step", 0)
+		start_shard = meta.get("shard_index", 0)
+		start_offset = meta.get("shard_offset", 0)
+		tokens_done = meta.get("tokens", 0)
+
+	total_steps = max(1, int(args.tokens_total // (args.seq_len * args.micro_batch * args.accum)))
+	nparams = sum(p.numel() for p in model.parameters())
+	print(json.dumps({"event": "start", "nparams": nparams, "n_vocab": n_vocab, "tok_version": version[:12], "total_steps": total_steps, "resume_step": start_step, "resume_shard": start_shard, "device": dev, "amp_bf16": args.amp_bf16, "fp32_master": True, "fp32_adamw": True, "accumulation": args.accum, "activation_checkpointing": args.activation_checkpointing, "foreach": False, "distillation": "not_implemented_CE_only", "allow_neg_eigval": args.allow_neg_eigval, "stable_gdn2": "not_integrated"}, ensure_ascii=False))
+
+	data_iter = iterate_shards(args.shards, args.seq_len, args.micro_batch, n_vocab, start_shard=start_shard, start_offset=start_offset)
+
+	def set_lr(lr):
+		for group in opt.param_groups:
+			group["lr"] = lr * group.get("scale", 1.0)
+
+	step = start_step
+	last_ckpt = time.time()
+	t_start = time.time()
+	n_tok_window = 0
+	amp_dtype = torch.bfloat16 if args.amp_bf16 else torch.float32
+
+	def maybe_checkpoint(force=False):
+		nonlocal last_ckpt
+		now = time.time()
+		due_minutes = args.ckpt_every_minutes > 0 and (now - last_ckpt) >= args.ckpt_every_minutes * 60
+		due_steps = args.ckpt_every_steps > 0 and step % args.ckpt_every_steps == 0
+		if not (force or due_minutes or due_steps):
+			return
+		meta = save_checkpoint(latest, model, opt, step=step, shard_index=cur_shard, shard_offset=cur_offset, tokens=tokens_done, tok_version=version, config=vars(args), mup="muP-lite")
+		rot = os.path.join(args.out, "ckpt_%08d.pt" % step)
+		if args.keep > 0:
+			save_checkpoint(rot, model, opt, step=step, shard_index=cur_shard, shard_offset=cur_offset, tokens=tokens_done, tok_version=version, config=vars(args), mup="muP-lite")
+			files = sorted(glob.glob(os.path.join(args.out, "ckpt_*.pt")))
+			while len(files) > args.keep:
+				os.remove(files.pop(0))
+		last_ckpt = now
+		print(json.dumps({"event": "checkpoint", "step": step, "tokens": tokens_done, "path": latest, "tok_version": version[:12]}))
+
+	cur_shard = start_shard
+	cur_offset = start_offset
+	model.train()
+	while step < total_steps:
+		lr = _warmup_cosine(step, args.warmup, total_steps, args.lr, args.end_lr)
+		set_lr(lr)
+		opt.zero_grad(set_to_none=True)
+		loss_val = 0.0
+		n_micro = 0
+		for micro in range(args.accum):
+			try:
+				si, pos, inp_np, tgt_np = next(data_iter)
+			except StopIteration:
+				data_iter = iterate_shards(args.shards, args.seq_len, args.micro_batch, n_vocab, start_shard=0, start_offset=0)
+				si, pos, inp_np, tgt_np = next(data_iter)
+			cur_shard = si
+			cur_offset = pos
+			inp = torch.tensor(inp_np, device=dev)
+			tgt = torch.tensor(tgt_np, device=dev)
+			with torch.autocast(device_type="cuda", dtype=amp_dtype, enabled=args.amp_bf16):
+				logits = model(inp, use_checkpoint=args.activation_checkpointing)
+				loss = torch.nn.functional.cross_entropy(logits.float().reshape(-1, n_vocab), tgt.reshape(-1))
+			(loss / args.accum).backward()
+			loss_val += loss.item()
+			n_micro += 1
+			tokens_done += inp.numel()
+			n_tok_window += inp.numel()
+		grad_norm = torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip)
+		opt.step()
+		step += 1
+		maybe_checkpoint()
+
+		if step % args.log_every == 0:
+			dt = max(1e-6, time.time() - t_start)
+			print(json.dumps({"event": "log", "step": step, "loss": loss_val / max(1, n_micro), "lr": lr, "grad_norm": float(grad_norm), "tokens": tokens_done, "tokens_per_sec": n_tok_window / dt, "S_norm": _state_norm(model), "peak_mem_gb": round(torch.cuda.max_memory_allocated() / 1e9, 3)}))
+			t_start = time.time()
+			n_tok_window = 0
+
+	maybe_checkpoint(force=True)
+	print(json.dumps({"event": "done", "step": step, "tokens": tokens_done, "tok_version": version[:12]}))
+
+def _offline_dry_run(work):
+	work = os.path.abspath(work)
+	os.makedirs(work, exist_ok=True)
+	shard_dir = os.path.join(work, "shards")
+	os.makedirs(shard_dir, exist_ok=True)
+	n_vocab = 32768
+	rng = np.random.default_rng(0)
+	arr = rng.integers(0, n_vocab, size=8192, dtype=np.uint16)
+	arr.tofile(os.path.join(shard_dir, "shard_00000.bin"))
+	manifest = {"n_vocab": n_vocab, "tok_version": "dry", "dtype": "uint16", "n_shards": 1, "total_tokens": int(arr.size), "special_total": 64, "shard_tokens": int(arr.size), "shards": ["shard_00000.bin"]}
+	with open(os.path.join(shard_dir, "manifest.json"), "w", encoding="utf-8") as f:
+		json.dump(manifest, f)
+
+	class A:
+		pass
+
+	a = A()
+	a.kontur_tok = None
+	a.d_model = 64
+	a.n_layers = 2
+	a.n_heads = 2
+	a.d_head = 32
+	a.d_ff = 128
+	a.allow_neg_eigval = False
+	a.bitlinear = True
+	a.n_vocab = n_vocab
+	a.lr = 3e-3
+	a.b1 = 0.9
+	a.b2 = 0.95
+	a.weight_decay = 0.0
+	a.out = os.path.join(work, "ckpt")
+	a.auto_resume = True
+	a.shards = shard_dir
+	a.tokens_total = 8 * 32 * 1 * 3
+	a.seq_len = 32
+	a.micro_batch = 1
+	a.accum = 1
+	a.warmup = 1
+	a.end_lr = 0.0
+	a.ckpt_every_minutes = 0
+	a.ckpt_every_steps = 0
+	a.keep = 1
+	a.amp_bf16 = True
+	a.activation_checkpointing = True
+	a.grad_clip = 1.0
+	a.log_every = 1
+	a.seed = 0
+
+	dev = "cuda" if torch.cuda.is_available() else "cpu"
+	if dev != "cuda":
+		raise RuntimeError("CUDA required for GatedDeltaNet2")
+	torch.manual_seed(0)
+	model = KonturCore(n_vocab=n_vocab, d_model=a.d_model, n_layers=a.n_layers, n_heads=a.n_heads, d_head=a.d_head, d_ff=a.d_ff)
+	apply_bitlinear(model)
+	apply_muP_init(model)
+	model = model.to(dev)
+	opt = torch.optim.AdamW(muP_param_groups(model, a.lr), betas=(a.b1, a.b2), foreach=False)
+	os.makedirs(a.out, exist_ok=True)
+	di = iterate_shards(shard_dir, a.seq_len, a.micro_batch, n_vocab)
+	step = 0
+	while step < 3:
+		opt.zero_grad(set_to_none=True)
+		si, pos, inp_np, tgt_np = next(di)
+		inp = torch.tensor(inp_np, device=dev)
+		tgt = torch.tensor(tgt_np, device=dev)
+		with torch.autocast(device_type="cuda", dtype=torch.bfloat16, enabled=True):
+			logits = model(inp, use_checkpoint=True)
+			loss = torch.nn.functional.cross_entropy(logits.float().reshape(-1, n_vocab), tgt.reshape(-1))
+		loss.backward()
+		torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+		opt.step()
+		step += 1
+	latest = os.path.join(a.out, "latest.pt")
+	save_checkpoint(latest, model, opt, step=step, tok_version="dry", config={}, mup="muP-lite")
+	m2 = KonturCore(n_vocab=n_vocab, d_model=a.d_model, n_layers=a.n_layers, n_heads=a.n_heads, d_head=a.d_head, d_ff=a.d_ff).to(dev)
+	apply_bitlinear(m2)
+	meta = load_checkpoint(latest, m2, require_tok_version=True, tokenizer_tok_version="dry")
+	print(json.dumps({"dry_run": True, "steps": step, "resume_meta_step": meta.get("step"), "S_norm": _state_norm(model), "n_vocab": n_vocab}, ensure_ascii=False))
+
+def main():
+	ap = argparse.ArgumentParser(prog="kontur-train-phase2")
+	ap.add_argument("--dry-run", action="store_true")
+	ap.add_argument("--work", default="/tmp/opencode/kontur-phase2-dryrun")
+	ap.add_argument("--kontur-tok", default=None)
+	ap.add_argument("--shards", default=None)
+	ap.add_argument("--out", default="/content/drive/MyDrive/kontur/ckpt")
+	ap.add_argument("--n-vocab", type=int, default=VOCAB_SIZE)
+	ap.add_argument("--d-model", type=int, default=3072)
+	ap.add_argument("--n-layers", type=int, default=32)
+	ap.add_argument("--n-heads", type=int, default=24)
+	ap.add_argument("--d-head", type=int, default=128)
+	ap.add_argument("--d-ff", type=int, default=5120)
+	ap.add_argument("--bitlinear", action="store_true", default=True)
+	ap.add_argument("--no-bitlinear", dest="bitlinear", action="store_false")
+	ap.add_argument("--allow-neg-eigval", action="store_true")
+	ap.add_argument("--tokens-total", type=float, default=70e9)
+	ap.add_argument("--seq-len", type=int, default=4096)
+	ap.add_argument("--micro-batch", type=int, default=1)
+	ap.add_argument("--accum", type=int, default=8)
+	ap.add_argument("--lr", type=float, default=3e-3)
+	ap.add_argument("--end-lr", type=float, default=0.0)
+	ap.add_argument("--warmup", type=int, default=200)
+	ap.add_argument("--b1", type=float, default=0.9)
+	ap.add_argument("--b2", type=float, default=0.95)
+	ap.add_argument("--weight-decay", type=float, default=0.1)
+	ap.add_argument("--grad-clip", type=float, default=1.0)
+	ap.add_argument("--amp-bf16", action="store_true", default=True)
+	ap.add_argument("--no-amp", dest="amp_bf16", action="store_false")
+	ap.add_argument("--activation-checkpointing", action="store_true", default=True)
+	ap.add_argument("--no-checkpointing", dest="activation_checkpointing", action="store_false")
+	ap.add_argument("--ckpt-every-minutes", type=float, default=12.0)
+	ap.add_argument("--ckpt-every-steps", type=int, default=0)
+	ap.add_argument("--keep", type=int, default=3)
+	ap.add_argument("--auto-resume", action="store_true", default=True)
+	ap.add_argument("--no-auto-resume", dest="auto_resume", action="store_false")
+	ap.add_argument("--log-every", type=int, default=10)
+	ap.add_argument("--seed", type=int, default=0)
+	args = ap.parse_args()
+
+	if args.dry_run:
+		_offline_dry_run(args.work)
+		return
+
+	if not args.kontur_tok or not args.shards:
+		raise SystemExit("--kontur-tok and --shards are required (or use --dry-run)")
+	train(args)
+
+if __name__ == "__main__":
+	main()

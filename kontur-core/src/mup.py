@@ -32,12 +32,12 @@ def muP_param_groups(model, base_lr, skip_prefixes=("mixer",)):
 		if not p.requires_grad:
 			continue
 		if any(pfx in name for pfx in skip_prefixes):
-			groups.append({"params": [p], "lr": base_lr})
+			groups.append({"params": [p], "lr": base_lr, "scale": 1.0, "name": "mixer_ref"})
 			continue
 		if name.startswith(("lm_head", "emb")):
-			groups.append({"params": [p], "lr": base_lr})
+			groups.append({"params": [p], "lr": base_lr, "scale": 1.0, "name": "output_emb"})
 			continue
 		fan_in = _fan_in_of(model, name)
 		scale = (1.0 / fan_in) if fan_in else 1.0
-		groups.append({"params": [p], "lr": base_lr * scale})
+		groups.append({"params": [p], "lr": base_lr * scale, "scale": scale, "name": "hidden"})
 	return groups
