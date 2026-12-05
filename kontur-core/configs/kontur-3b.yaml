@@ -1,0 +1,40 @@
+# Kontur-Core 3B - width-only muP transfer from the 0.3B base.
+# 3,575,127,808 params: d_model=3072, n_layers=32, n_heads=24, d_head=128, d_ff=5120.
+# Depth, d_head, tokenizer, seq_len and data format stay identical to kontur-0.3b.yaml;
+# only width changes, which is what muP is for. 70B tokens do not fit a Colab run
+# (see plan estimates: ~4634 A100-hours) - this file is the reference target for a
+# real cluster or a long multi-session run, not the 0.3B smoke.
+d_model: 3072
+n_layers: 32
+n_heads: 24
+d_head: 128
+d_ff: 5120
+mup_base_width: 768
+mup_base_d_ff: 1664
+bitlinear: true
+allow_neg_eigval: false
+
+seq_len: 4096
+micro_batch: 1
+accum: 64
+tokens_total: 70000000000
+lr: 3.0e-3
+end_lr: 0.0
+warmup: 2000
+b1: 0.9
+b2: 0.95
+weight_decay: 0.1
+grad_clip: 1.0
+amp_bf16: true
+activation_checkpointing: true
+
+ckpt_every_minutes: 20
+ckpt_every_steps: 0
+keep: 2
+auto_resume: true
+log_every: 10
+seed: 0
+
+shards: /content/drive/MyDrive/kontur/shards
+kontur_tok: /content/drive/MyDrive/kontur/kontur-tok.json
+out: /content/drive/MyDrive/kontur/ckpt-3b

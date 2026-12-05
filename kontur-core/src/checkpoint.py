@@ -1,7 +1,22 @@
+import glob
 import json
 import os
 
 import torch
+
+def _step_of(path):
+	base = os.path.basename(path)
+	if not base.startswith("ckpt_") or not base.endswith(".pt"):
+		return -1
+	try:
+		return int(base[len("ckpt_"):-len(".pt")])
+	except ValueError:
+		return -1
+
+def list_checkpoints(out_dir):
+	paths = [p for p in glob.glob(os.path.join(out_dir, "ckpt_*.pt")) if _step_of(p) >= 0]
+	paths.sort(key=_step_of)
+	return paths
 
 def load_shard_manifest(shard_dir):
 	with open(os.path.join(shard_dir, "manifest.json"), "r", encoding="utf-8") as f:

@@ -1,0 +1,38 @@
+# Kontur-Core 0.3B - smoke / junior run on Google Colab.
+# 299.2M params: d_model=768, n_layers=32, n_heads=6, d_head=128, d_ff=1664.
+# This config is the muP base: mup_base_width / mup_base_d_ff match the model,
+# so all muP scales are 1.0 and this run is directly reusable as the base for 3B.
+d_model: 768
+n_layers: 32
+n_heads: 6
+d_head: 128
+d_ff: 1664
+mup_base_width: 768
+mup_base_d_ff: 1664
+bitlinear: true
+allow_neg_eigval: false
+
+seq_len: 4096
+micro_batch: 4
+accum: 8
+tokens_total: 500000000
+lr: 3.0e-3
+end_lr: 0.0
+warmup: 200
+b1: 0.9
+b2: 0.95
+weight_decay: 0.1
+grad_clip: 1.0
+amp_bf16: true
+activation_checkpointing: true
+
+ckpt_every_minutes: 20
+ckpt_every_steps: 0
+keep: 2
+auto_resume: true
+log_every: 10
+seed: 0
+
+shards: /content/drive/MyDrive/kontur/shards
+kontur_tok: /content/drive/MyDrive/kontur/kontur-tok.json
+out: /content/drive/MyDrive/kontur/ckpt

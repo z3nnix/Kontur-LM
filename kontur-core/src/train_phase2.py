@@ -3,6 +3,7 @@ import glob
 import json
 import math
 import os
+import sys
 import time
 
 import numpy as np
@@ -14,7 +15,7 @@ from tokenizers import Tokenizer
 from kontur_core import KonturCore
 from bitlinear import apply_bitlinear
 from mup import apply_muP_init, muP_param_groups
-from checkpoint import save_checkpoint, load_checkpoint, load_shard_manifest, assert_tok_version_match
+from checkpoint import save_checkpoint, load_checkpoint, load_shard_manifest, list_checkpoints, assert_tok_version_match
 from kontur_tok import tok_version, VOCAB_SIZE
 
 def _list_shards(shard_dir):
@@ -27,18 +28,21 @@ def iterate_shards(shard_dir, seq_len, micro_batch, n_vocab, start_shard=0, star
 	shards = _list_shards(shard_dir)
 	block = seq_len * micro_batch
 	for si in range(start_shard, len(shards)):
-		arr = np.fromfile(shards[si], dtype=np.uint16)
-		off = start_offset if si == start_shard else 0
-		n = (arr.size - off - block - 1) // block
-		for b in range(n):
-			base = off + b * block
-			win = arr[base:base + block + 1].astype(np.int64)
-			if win.max(initial=0) >= n_vocab:
-				continue
-			inp = win[:block].reshape(micro_batch, seq_len)
-			tgt = win[1:block + 1].reshape(micro_batch, seq_len)
-			pos = base + block
-			yield si, pos, inp, tgt
+		arr = np.memmap(shards[si], dtype=np.uint16, mode="r")
+		try:
+			off = start_offset if si == start_shard else 0
+			n = (arr.size - off - block - 1) // block
+			for b in range(n):
+				base = off + b * block
+				win = arr[base:base + block + 1].astype(np.int64)
+				if win.max(initial=0) >= n_vocab:
+					raise ValueError("token id >= n_vocab in %s at %d" % (shards[si], base))
+				inp = win[:block].reshape(micro_batch, seq_len)
+				tgt = win[1:block + 1].reshape(micro_batch, seq_len)
+				pos = base + block
+				yield si, pos, inp, tgt
+		finally:
+			arr._mmap.close()
 
 def _warmup_cosine(step, warmup, total, base_lr, end_lr):
 	if step < warmup:
@@ -65,7 +69,7 @@ def build_model(args, n_vocab):
 	model = KonturCore(n_vocab=n_vocab, d_model=args.d_model, n_layers=args.n_layers, n_heads=args.n_heads, d_head=args.d_head, d_ff=args.d_ff, allow_neg_eigval=args.allow_neg_eigval)
 	if args.bitlinear:
 		apply_bitlinear(model)
-	apply_muP_init(model)
+	apply_muP_init(model, base_width=args.mup_base_width, base_d_ff=args.mup_base_d_ff)
 	return model
 
 def train(args):
@@ -83,8 +87,8 @@ def train(args):
 		raise ValueError("n_vocab mismatch: shard %s vs tokenizer %s" % (shard_manifest.get("n_vocab"), n_vocab))
 
 	model = build_model(args, n_vocab).to(dev)
-	param_groups = muP_param_groups(model, args.lr)
-	opt = torch.optim.AdamW(param_groups, betas=(args.b1, args.b2), weight_decay=args.weight_decay, foreach=False)
+	param_groups = muP_param_groups(model, args.lr, args.weight_decay, base_width=args.mup_base_width, base_d_ff=args.mup_base_d_ff)
+	opt = torch.optim.AdamW(param_groups, betas=(args.b1, args.b2), weight_decay=0.0, foreach=False)
 
 	os.makedirs(args.out, exist_ok=True)
 	start_step = 0
@@ -92,8 +96,10 @@ def train(args):
 	start_offset = 0
 	tokens_done = 0
 	latest = os.path.join(args.out, "latest.pt")
-	if args.auto_resume and os.path.exists(latest):
-		meta = load_checkpoint(latest, model, opt, map_location=dev, require_tok_version=True, tokenizer_tok_version=version, shard_manifest=shard_manifest)
+	ckpts = list_checkpoints(args.out)
+	resume_path = ckpts[-1] if ckpts else (latest if os.path.exists(latest) else None)
+	if args.auto_resume and resume_path:
+		meta = load_checkpoint(resume_path, model, opt, map_location=dev, require_tok_version=True, tokenizer_tok_version=version, shard_manifest=shard_manifest)
 		start_step = meta.get("step", 0)
 		start_shard = meta.get("shard_index", 0)
 		start_offset = meta.get("shard_offset", 0)
@@ -122,15 +128,14 @@ def train(args):
 		due_steps = args.ckpt_every_steps > 0 and step % args.ckpt_every_steps == 0
 		if not (force or due_minutes or due_steps):
 			return
-		meta = save_checkpoint(latest, model, opt, step=step, shard_index=cur_shard, shard_offset=cur_offset, tokens=tokens_done, tok_version=version, config=vars(args), mup="muP-lite")
-		rot = os.path.join(args.out, "ckpt_%08d.pt" % step)
-		if args.keep > 0:
-			save_checkpoint(rot, model, opt, step=step, shard_index=cur_shard, shard_offset=cur_offset, tokens=tokens_done, tok_version=version, config=vars(args), mup="muP-lite")
-			files = sorted(glob.glob(os.path.join(args.out, "ckpt_*.pt")))
-			while len(files) > args.keep:
-				os.remove(files.pop(0))
+		path = os.path.join(args.out, "ckpt_%08d.pt" % step)
+		save_checkpoint(path, model, opt, step=step, shard_index=cur_shard, shard_offset=cur_offset, tokens=tokens_done, tok_version=version, config=vars(args), mup="muP-width-v2")
+		files = list_checkpoints(args.out)
+		keep = max(1, args.keep)
+		while len(files) > keep:
+			os.remove(files.pop(0))
 		last_ckpt = now
-		print(json.dumps({"event": "checkpoint", "step": step, "tokens": tokens_done, "path": latest, "tok_version": version[:12]}))
+		print(json.dumps({"event": "checkpoint", "step": step, "tokens": tokens_done, "path": path, "tok_version": version[:12]}))
 
 	cur_shard = start_shard
 	cur_offset = start_offset
@@ -203,6 +208,8 @@ def _offline_dry_run(work):
 	a.b1 = 0.9
 	a.b2 = 0.95
 	a.weight_decay = 0.0
+	a.mup_base_width = a.d_model
+	a.mup_base_d_ff = a.d_ff
 	a.out = os.path.join(work, "ckpt")
 	a.auto_resume = True
 	a.shards = shard_dir
@@ -227,9 +234,9 @@ def _offline_dry_run(work):
 	torch.manual_seed(0)
 	model = KonturCore(n_vocab=n_vocab, d_model=a.d_model, n_layers=a.n_layers, n_heads=a.n_heads, d_head=a.d_head, d_ff=a.d_ff)
 	apply_bitlinear(model)
-	apply_muP_init(model)
+	apply_muP_init(model, base_width=a.mup_base_width, base_d_ff=a.mup_base_d_ff)
 	model = model.to(dev)
-	opt = torch.optim.AdamW(muP_param_groups(model, a.lr), betas=(a.b1, a.b2), foreach=False)
+	opt = torch.optim.AdamW(muP_param_groups(model, a.lr, a.weight_decay, base_width=a.mup_base_width, base_d_ff=a.mup_base_d_ff), betas=(a.b1, a.b2), foreach=False)
 	os.makedirs(a.out, exist_ok=True)
 	di = iterate_shards(shard_dir, a.seq_len, a.micro_batch, n_vocab)
 	step = 0
@@ -252,8 +259,17 @@ def _offline_dry_run(work):
 	meta = load_checkpoint(latest, m2, require_tok_version=True, tokenizer_tok_version="dry")
 	print(json.dumps({"dry_run": True, "steps": step, "resume_meta_step": meta.get("step"), "S_norm": _state_norm(model), "n_vocab": n_vocab}, ensure_ascii=False))
 
+def _load_config(path):
+	import yaml
+	with open(path, "r", encoding="utf-8") as f:
+		return yaml.safe_load(f) or {}
+
 def main():
+	pre = argparse.ArgumentParser(add_help=False)
+	pre.add_argument("--config", default=None)
+	pre_args, _ = pre.parse_known_args()
 	ap = argparse.ArgumentParser(prog="kontur-train-phase2")
+	ap.add_argument("--config", default=None)
 	ap.add_argument("--dry-run", action="store_true")
 	ap.add_argument("--work", default="/tmp/opencode/kontur-phase2-dryrun")
 	ap.add_argument("--kontur-tok", default=None)
@@ -265,6 +281,8 @@ def main():
 	ap.add_argument("--n-heads", type=int, default=24)
 	ap.add_argument("--d-head", type=int, default=128)
 	ap.add_argument("--d-ff", type=int, default=5120)
+	ap.add_argument("--mup-base-width", type=int, default=768)
+	ap.add_argument("--mup-base-d-ff", type=int, default=1664)
 	ap.add_argument("--bitlinear", action="store_true", default=True)
 	ap.add_argument("--no-bitlinear", dest="bitlinear", action="store_false")
 	ap.add_argument("--allow-neg-eigval", action="store_true")
@@ -285,11 +303,16 @@ def main():
 	ap.add_argument("--no-checkpointing", dest="activation_checkpointing", action="store_false")
 	ap.add_argument("--ckpt-every-minutes", type=float, default=12.0)
 	ap.add_argument("--ckpt-every-steps", type=int, default=0)
-	ap.add_argument("--keep", type=int, default=3)
+	ap.add_argument("--keep", type=int, default=2)
 	ap.add_argument("--auto-resume", action="store_true", default=True)
 	ap.add_argument("--no-auto-resume", dest="auto_resume", action="store_false")
 	ap.add_argument("--log-every", type=int, default=10)
 	ap.add_argument("--seed", type=int, default=0)
+	if pre_args.config:
+		cfg = _load_config(pre_args.config)
+		known = {a.dest for a in ap._actions}
+		defaults = {k.replace("-", "_"): v for k, v in cfg.items() if k.replace("-", "_") in known}
+		ap.set_defaults(**defaults)
 	args = ap.parse_args()
 
 	if args.dry_run:
