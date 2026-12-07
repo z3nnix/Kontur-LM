@@ -62,13 +62,24 @@
 
 ## Обучение
 
-- **4 фазы:** (1) локальный smoke 0.3B на RTX 3050 (bf16→STE), 5B токенов; (2) фаза-2 на 3B Colab (pretrain + distillation), **~70B качественных токенов**, μP; (3) SFT Телеграф 50–100K по успешной компиляции; (4) RLVR/GRPO. `задано`
+- **4 фазы:** (1) 0.3B: локальный proxy-gate (часы) + pretrain 5B токенов на Colab (STE с нуля); (2) фаза-2 на 3B Colab (pretrain + distillation), **~70B качественных токенов**, μP; (3) SFT Телеграф 50–100K по успешной компиляции; (4) RLVR/GRPO. `задано`
 - **Token budget ~70B** (около Chinchilla 20×N для ~3.5B; distillation-подвыборка внутри); стартовать с фазы-1, число проверяется по loss/оценке. `цель`
 - **Оптимизатор AdamW**, fp32; LR/schedule/warmup/grad-clip/seq-len/batch - в [training/optimization.md](training/optimization.md); μP-множители. `задано`
 - **Checkpointing:** fp32-shadow + AdamW + позиция в шарде; **Colab: на Google Drive каждые 10–15 мин / N шагов, auto-resume**, ротация N; ~12h-сессии, нет background. `задано`
 - **Distillation = sequence-level + CE.** Учитель генерирует/фильтрует текст + разборы + патчи. **Logit-KL только если учитель на том же `kontur-tok`.** forward-KL top-k хранение/streaming. `задано`
 - **SFT:** траектории Телеграф, фильтр по успешной сборке/тестам. `задано`
 - **RLVR/GRPO:** `G=8`, бинарная награда собралось+тесты, sandbox, hidden tests, anti-reward-hacking, KL/clip; детали в [training/rlvr.md](training/rlvr.md). `задано`
+
+## MVP Kontur-0.3B (младшая модель)
+
+- **Цель MVP:** полная младшая модель `0.3B` (код + Телеграф) на Colab, без `konturd`/FSM/RLVR. `задано`
+- **Размерности:** `d_model=768`, `n_layers=32`, `n_heads=6`, `d_head=128`, `d_ff=1664`, ~299.2M; `configs/kontur-0.3b.yaml` - источник истины, та же схема конфига, что у 3B. `задано`
+- **Железо:** pretrain 0.3B на Colab (A100/L4); локально RTX 3050 - только proxy-gate (реальные данные 50–100 МБ). 5B токенов локально нереально. `задано`
+- **Тернарность:** STE с нуля, один проход; короткий bf16-warmup только если STE нестабилен на proxy-gate. `задано` + `требует эксперимента`
+- **Бюджет:** старт 5B токенов, шарды строятся на 10B для расширения без пересборки. `задано`
+- **SFT-данные:** реформат публичных code/agent-траекторий + 100 сид-примеров + процедурная синтетика; учитель не обязателен. `задано`
+- **Агент MVP:** Python-раннер (`grep`/`peek`/`patch`/`build`, sandbox, валидатор + повтор); `konturd`/FSM/Go и RLVR - после первой модели. `задано`
+- **Eval MVP:** holdout CE, FIM, compile rate, pass@1 на подмножестве, format validity, patch apply, build ok. `задано`
 
 ## Инференс konturd
 
