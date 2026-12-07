@@ -10,7 +10,7 @@ d_ff: 1664
 mup_base_width: 768
 mup_base_d_ff: 1664
 bitlinear: true
-allow_neg_eigval: false
+allow_neg_eigval: true
 
 seq_len: 4096
 micro_batch: 4

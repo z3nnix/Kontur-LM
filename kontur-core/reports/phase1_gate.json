@@ -1,0 +1,253 @@
+{
+  "date": "2026-12-07",
+  "phase": "2/7 proxy gate",
+  "goal": "STE vs bf16, state-norm stability, muP transfer on real shards, RTX 3050 8GB",
+  "env": {
+    "gpu": "NVIDIA GeForce RTX 3050",
+    "torch": "2.9.0+cu128",
+    "cuda": "12.8",
+    "fla": "0.6.1"
+  },
+  "proxy_data": {
+    "kind": "shards",
+    "shards": "/tmp/kontur-proxy/shards",
+    "kontur_tok": "/tmp/kontur-proxy/kontur-tok.json",
+    "tok_version": "31878867d107a91a58d389fc81a03949506a11a2ba135970f601ba51e5663852",
+    "n_vocab": 32768,
+    "total_tokens": 17905546
+  },
+  "experiments": {
+    "ste_vs_bf16_neg_off_300": {
+      "config": {
+        "seq_len": 1024,
+        "micro_batch": 2,
+        "accum": 2,
+        "steps": 300,
+        "warmup": 20,
+        "lr": 0.003,
+        "activation_checkpointing": true,
+        "shape": {
+          "d_model": 256,
+          "n_layers": 8,
+          "n_heads": 4,
+          "d_head": 64,
+          "d_ff": 512,
+          "allow_neg_eigval": false
+        },
+        "mup_base_width": 256,
+        "mup_base_d_ff": 512,
+        "seed": 0
+      },
+      "runs": {
+        "bf16": {
+          "bitlinear": false,
+          "nparams": 23626528,
+          "steps": 300,
+          "tokens": 1228800,
+          "seconds": 181.8119,
+          "tokens_per_sec": 6758.6319,
+          "step_sec": 0.606,
+          "loss_first": 10.8706,
+          "loss_last": 7.1053,
+          "loss_avg_last10": 7.348,
+          "grad_norm_last": 8.7851,
+          "peak_mem_gb": 1.3755,
+          "data_wraps": 0,
+          "S_norm": {
+            "4096": 8395.5908203125,
+            "16384": 698745159680.0
+          }
+        },
+        "ste": {
+          "bitlinear": true,
+          "nparams": 23626528,
+          "steps": 300,
+          "tokens": 1228800,
+          "seconds": 78.2394,
+          "tokens_per_sec": 15705.6434,
+          "step_sec": 0.2608,
+          "loss_first": 10.8879,
+          "loss_last": 7.1023,
+          "loss_avg_last10": 7.8727,
+          "grad_norm_last": 5.3733,
+          "peak_mem_gb": 1.3755,
+          "data_wraps": 0,
+          "S_norm": {
+            "4096": 71.33990478515625,
+            "16384": 67.80062866210938
+          }
+        }
+      },
+      "loss_gap_last10": 0.5247
+    },
+    "ste_vs_bf16_neg_on_300": {
+      "config": {
+        "seq_len": 1024,
+        "micro_batch": 2,
+        "accum": 2,
+        "steps": 300,
+        "warmup": 20,
+        "lr": 0.003,
+        "activation_checkpointing": true,
+        "shape": {
+          "d_model": 256,
+          "n_layers": 8,
+          "n_heads": 4,
+          "d_head": 64,
+          "d_ff": 512,
+          "allow_neg_eigval": true
+        },
+        "mup_base_width": 256,
+        "mup_base_d_ff": 512,
+        "seed": 0
+      },
+      "runs": {
+        "bf16": {
+          "bitlinear": false,
+          "nparams": 23626528,
+          "steps": 300,
+          "tokens": 1228800,
+          "seconds": 55.8689,
+          "tokens_per_sec": 21994.3362,
+          "step_sec": 0.1862,
+          "loss_first": 10.8531,
+          "loss_last": 7.0754,
+          "loss_avg_last10": 7.0824,
+          "grad_norm_last": 3.8093,
+          "peak_mem_gb": 1.3755,
+          "data_wraps": 0,
+          "S_norm": {
+            "4096": 1050.0126953125,
+            "16384": 973.7033081054688,
+            "32768": 1036.233642578125
+          }
+        },
+        "ste": {
+          "bitlinear": true,
+          "nparams": 23626528,
+          "steps": 300,
+          "tokens": 1228800,
+          "seconds": 77.8701,
+          "tokens_per_sec": 15780.1348,
+          "step_sec": 0.2596,
+          "loss_first": 10.8942,
+          "loss_last": 6.2132,
+          "loss_avg_last10": 6.4641,
+          "grad_norm_last": 2.7852,
+          "peak_mem_gb": 1.3755,
+          "data_wraps": 0,
+          "S_norm": {
+            "4096": 117.70051574707031,
+            "16384": 40.20021438598633,
+            "32768": 122.31803894042969
+          }
+        }
+      },
+      "loss_gap_last10": -0.6183
+    },
+    "untrained_state_norm": {
+      "allow_neg_eigval_false": {
+        "1024": 7.502,
+        "4096": 7.796,
+        "16384": 7.348,
+        "32768": 7.859
+      },
+      "allow_neg_eigval_true": {
+        "1024": 7.275,
+        "4096": 7.0,
+        "16384": 6.804,
+        "32768": 6.989
+      }
+    },
+    "mup_widths_200": {
+      "config": {
+        "seq_len": 1024,
+        "micro_batch": 1,
+        "accum": 2,
+        "steps": 200,
+        "warmup": 20,
+        "lr": 0.01,
+        "activation_checkpointing": true,
+        "shape": {
+          "d_model": 256,
+          "n_layers": 8,
+          "n_heads": 4,
+          "d_head": 64,
+          "d_ff": 512,
+          "allow_neg_eigval": true
+        },
+        "mup_base_width": 128,
+        "mup_base_d_ff": 256,
+        "seed": 0
+      },
+      "base_width": 128,
+      "widths": {
+        "128": {
+          "bitlinear": false,
+          "nparams": 10240656,
+          "steps": 200,
+          "tokens": 409600,
+          "seconds": 90.6718,
+          "tokens_per_sec": 4517.3896,
+          "step_sec": 0.4534,
+          "loss_first": 10.9938,
+          "loss_last": 6.9484,
+          "loss_avg_last10": 7.1582,
+          "grad_norm_last": 2.4358,
+          "peak_mem_gb": 0.6667,
+          "data_wraps": 0,
+          "S_norm": {
+            "4096": 218.13058471679688
+          }
+        },
+        "256": {
+          "bitlinear": false,
+          "nparams": 23626528,
+          "steps": 200,
+          "tokens": 409600,
+          "seconds": 28.3031,
+          "tokens_per_sec": 14471.9044,
+          "step_sec": 0.1415,
+          "loss_first": 10.6713,
+          "loss_last": 7.1316,
+          "loss_avg_last10": 7.2681,
+          "grad_norm_last": 4.1924,
+          "peak_mem_gb": 0.8948,
+          "data_wraps": 0,
+          "S_norm": {
+            "4096": 196.98171997070312
+          }
+        },
+        "512": {
+          "bitlinear": false,
+          "nparams": 59835456,
+          "steps": 200,
+          "tokens": 409600,
+          "seconds": 99.3927,
+          "tokens_per_sec": 4121.0263,
+          "step_sec": 0.497,
+          "loss_first": 10.5524,
+          "loss_last": 6.969,
+          "loss_avg_last10": 7.238,
+          "grad_norm_last": 1.8473,
+          "peak_mem_gb": 1.5019,
+          "data_wraps": 0,
+          "S_norm": {
+            "4096": 533.920166015625
+          }
+        }
+      },
+      "loss_spread_last10": 0.1099
+    }
+  },
+  "verdicts": {
+    "ste_vs_bf16": "pass: with allow_neg_eigval=true STE loss 6.46 vs bf16 7.08 (-0.62, STE lower); grad norms 2.8 vs 3.8. Throughput on the shared 3050 is not comparable between runs.",
+    "state_norm": "fail with allow_neg_eigval=false: bf16 S_norm 8.4e3 at 4K and 7.0e11 at 16K after 300 steps. Pass with allow_neg_eigval=true: 1.05e3 at 4K, 0.97e3 at 16K, 1.04e3 at 32K, flat. Config switched to true.",
+    "mup_transfer": "pass: loss_avg_last10 7.16 / 7.27 / 7.24 for widths 128/256/512 (10.2M / 23.6M / 59.8M params), spread 0.11; S_norm 218 / 197 / 534."
+  },
+  "followups": [
+    "S_norm_4k is logged at every checkpoint in train_phase2; watch it on the Colab run, order-of-magnitude growth means stop.",
+    "Proxy tokenizer is rebuilt on the proxy mix, not the production kontur-tok; re-run the gate after phase 3 rebuild on the real mix.",
+    "Long-horizon (>1M tokens) STE stability is not measurable on the 3050; first Colab session doubles as the check."
+  ]
+}

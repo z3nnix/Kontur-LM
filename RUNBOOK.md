@@ -45,7 +45,7 @@
 1. Runtime: A100-80 (база), L4 - fallback.
 2. `HF_TOKEN` из Colab Secrets, Drive mount.
 3. A: сборка данных резюмируемая (`state.json`), повторный запуск продолжает.
-4. B: `ckpt_every_minutes: 20`, `keep: 2`, `auto_resume: true`; чекпоинт 0.3B ≈ 3.6 ГБ (fp32 weights + AdamW).
+4. B: `ckpt_every_minutes: 20`, `keep: 2`, `auto_resume: true`; чекпоинт 0.3B ≈ 3.6 ГБ (fp32 weights + AdamW). В `event: checkpoint` смотреть `S_norm_4k`: рост на порядки - сигнал нестабильности GDN-2.
 5. Перед концом сессии - штатный выход по `--max-hours` (фаза 4), не дожидаться обрыва.
 6. После обрыва: перезапустить ячейку B, проверить `event: start` с `resume_step > 0`.
 7. C, D, E - отдельными сессиями после B.

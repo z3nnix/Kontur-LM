@@ -51,12 +51,12 @@ def _warmup_cosine(step, warmup, total, base_lr, end_lr):
 	prog = min(1.0, max(0.0, prog))
 	return end_lr + 0.5 * (base_lr - end_lr) * (1.0 + math.cos(math.pi * prog))
 
-def _state_norm(model):
+def _state_norm(model, seq_len=4):
 	if not model.blocks:
 		return 0.0
 	mixer = model.blocks[-1].mixer
 	dev = next(model.parameters()).device
-	seq = torch.zeros(1, 4, dtype=torch.long, device=dev)
+	seq = torch.zeros(1, seq_len, dtype=torch.long, device=dev)
 	with torch.no_grad():
 		h = model.emb(seq)
 		for b in model.blocks:
@@ -135,7 +135,7 @@ def train(args):
 		while len(files) > keep:
 			os.remove(files.pop(0))
 		last_ckpt = now
-		print(json.dumps({"event": "checkpoint", "step": step, "tokens": tokens_done, "path": path, "tok_version": version[:12]}))
+		print(json.dumps({"event": "checkpoint", "step": step, "tokens": tokens_done, "path": path, "tok_version": version[:12], "S_norm_4k": _state_norm(model, 4096)}))
 
 	cur_shard = start_shard
 	cur_offset = start_offset
