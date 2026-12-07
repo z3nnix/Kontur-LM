@@ -6,7 +6,7 @@
 
 - **Макет `Kontur-Core` `0.3B`.** `d_model=768`, `n_layers=32`, `n_heads=6`, `d_head=128`, `d_ff=1664`, ~299.2M (`configs/kontur-0.3b.yaml` - источник истины); **μP** привязывает init+LR к ширине → перенос на 3B. `задано`
 - **Локально, RTX 3050 8GB - только proxy-gate (часы).** Реальные данные 50–100 МБ; **bf16 vs STE**; `‖S_t‖` на 4K/16K; grad norm; μP на двух ширинах; замер tokens/sec. `задано`
-- **Pretrain `0.3B` - Google Colab (A100/L4).** Тернарность с нуля через STE (один проход); при нестабильности - короткий bf16-warmup. Бюджет: старт 5B токенов, шарды на 10B. `задано`
+- **Pretrain `0.3B` - Google Colab (A100/L4).** Тернарность с нуля через STE (один проход); при нестабильности - короткий bf16-warmup. Бюджет: старт 2B токенов, шарды на 10B. `задано`
 - **Гейт перехода:** proxy-gate пройден (STE не хуже bf16 в допуске; `‖S_t‖` стабилен; μP-перенос); замер tokens/sec/VRAM на A100/L4; resume без потери позиции. `цель`
 
 ## Фаза-2 - `3B` pretrain + distillation, Colab
@@ -35,7 +35,7 @@
 
 ```text
 [локально 3050] proxy-gate 0.3B (реальные данные, bf16 vs STE, μP, ‖S_t‖) → замер tok/s
-   → [Colab A100/L4] 0.3B pretrain 5B (STE, Drive-checkpoint+resume) → SFT Телеграф → eval/agent
+   → [Colab A100/L4] 0.3B pretrain 2B (STE, Drive-checkpoint+resume) → SFT Телеграф → eval/agent
    → [аренда/урезание] Фаза-2 3B pretrain+distill (~70B, μP из 0.3B)
    → [Colab] Фаза-3 SFT Телеграф (50-100K)
    → [Colab] Фаза-4 RLVR/GRPO
@@ -45,7 +45,7 @@
 
 ## Ограничения
 
-- фаза-1: 5B токенов локально на 8 ГБ - недели, поэтому локально только proxy-gate; pretrain на Colab.
-- фаза-1 Colab: 5B токенов ≈ 420 CCU (оценка) при 200 CCU/мес → бюджет на два месяца или урезание.
+- фаза-1: 2B токенов локально на 8 ГБ - недели, поэтому локально только proxy-gate; pretrain на Colab.
+- фаза-1 Colab: 2B токенов ≈ 168 CCU (оценка) → влезает в 200 CCU/мес с запасом на SFT/eval.
 - фаза-2 ~12h-сессии + нет background + 200 CCU/мес → строгий auto-resume; риск потери.
 - тернарный 3.5B на ~70B - `не проверено`.

@@ -15,7 +15,7 @@ allow_neg_eigval: false
 seq_len: 4096
 micro_batch: 4
 accum: 8
-tokens_total: 500000000
+tokens_total: 2000000000
 lr: 3.0e-3
 end_lr: 0.0
 warmup: 200
