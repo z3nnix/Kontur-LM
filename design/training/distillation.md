@@ -46,4 +46,4 @@ teacher logits precomputed top-k OR streaming; температура T
 - logit-KL **заблокирован** без общего токенизатора.
 - хранение/пропускная способность top-k - главный инженерный риск logit-KL.
 - качество учителя и его лицензия - отдельно; не утверждаем конкретную модель.
-- distillation + ternary 3.5B на ~70B - `не проверено`, гейтится фазой-1 + абляцией `distillation on/off`.
+- distillation + ternary 3.575B на ~70B - `не проверено`, гейтится фазой-1 + абляцией `distillation on/off`.

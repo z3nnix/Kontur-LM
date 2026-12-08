@@ -56,7 +56,7 @@ fp32 shadow master weights
 ## Compute-оценка (фаза-2, честно `цель`, не факт)
 
 ```text
-≈ N_params(~3.58B) · tokens(~70B) · ~6 FLOPs/param/token   ≈ ~1.5e18 FLOPs   (до учёта ternary/distillation)
+≈ N_params(~3.575B) · tokens(~70B) · ~6 FLOPs/param/token   ≈ ~1.5e18 FLOPs   (до учёта ternary/distillation)
 ```
 
 - тернарность снижает **инференс**-cost и часть обучения, но shadow+AdamW+grads полные; distillation добавляет работу. `оценка`
@@ -73,5 +73,5 @@ seed; детерминированный порядок шардов; верси
 
 ## Ограничения
 
-- тернарный 3.5B на ~70B + distillation - `не проверено`; STE «залипание»; `‖S_t‖`-стабильность GDN-2 ([architecture/gdn2.md](../architecture/gdn2.md)); абляции в [evaluation.md](../evaluation.md).
+- тернарный 3.575B на ~70B + distillation - `не проверено`; STE «залипание»; `‖S_t‖`-стабильность GDN-2 ([architecture/gdn2.md](../architecture/gdn2.md)); абляции в [evaluation.md](../evaluation.md).
 - нет background на Colab → строго auto-resume; риск потери не-checkpointed прогресса.

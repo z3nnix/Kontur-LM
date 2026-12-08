@@ -6,9 +6,9 @@
 
 - **Проект `Kontur`, модель `Kontur-3B`, архитектура `Kontur-Core`.** Почему: единое имя, убрать разнобой. Цена: нет. `задано`
 - **`konturd` / `kontur-cli` / `kontur-tok`; `/run/kontur.sock`; `.kstate`; `.bin`.** `задано`
-- **Одно число параметров ~3.5B всего.** ~3.32B тернарных + ~0.25B bf16. Цена: ниже. `задано` + `оценка` (см. [architecture/sizing.md](architecture/sizing.md))
+- **Одно число параметров ~3.575B всего.** ~3.322B ternary + ~0.253B bf16. Цена: ниже. `оценка`, `sum(p.numel())` checked-in; см. [architecture/sizing.md](architecture/sizing.md).
 - **d_model=3072, 32 слоя, n_heads=24, d_head=128, d_v=d_k=128.** Как в исходном замысле; сверено с референсом GDN-2 (num_heads/head_dim). `задано`
-- **`d_ff` SwiGLU = 5120.** Почему: с референсным GDN-2 (полноранговые `b_proj`/`w_proj`, низкоранговые `f_proj`/`g_proj`) и нетронутыми эмбеддингами `d_ff=8192` даёт ~4.4B; `d_ff=5120` попадает в ~3.5B. Типичный `8/3·d_model=8192` отклонён ради целевого размера. Цена: чуть меньше FFN-ёмкости; качество проверяется абляцией. `задано` + `требует эксперимента`
+- **`d_ff` SwiGLU = 5120.** Почему: с референсным GDN-2 (полноранговые `b_proj`/`w_proj`, низкоранговые `f_proj`/`g_proj`) и нетронутыми эмбеддингами `d_ff=8192` даёт ~4.4B; `d_ff=5120` попадает в ~3.575B. Типичный `8/3·d_model=8192` отклонён ради целевого размера. Цена: чуть меньше FFN-ёмкости; качество проверяется абляцией. `задано` + `требует эксперимента`
 - **Untied embeddings.** Отдельный `lm_head`, не связанный с таблицей эмбеддингов; оба в bf16. Цена: +100.7M параметров и +~201 МБ VRAM. Альтернатива `weight tying` - эксперимент. `задано`
 
 ## Архитектура Kontur-Core
@@ -44,14 +44,14 @@
 - **Квантование весов AbsMean** per-tensor; **γ + ε**. `проверено`
 - **Квантование активаций per-token AbsMax INT8** после RMSNorm, clip [-128,127], scale `127/(max|x|+ε)`. `проверено`
 - **STE** на квантовании весов; **fp32 shadow master weights**; квантование применяется в forward, градиент течёт на shadow. `проверено`
-- **`allow_neg_eigval=True` в GDN-2 обязателен.** Замер на proxy-шардах, 300 шагов: с `False` `‖S_t‖` bf16 растёт до 8.4e3 на 4K и 7.0e11 на 16K; с `True` - 1.05e3 / 0.97e3 / 1.04e3 на 4K/16K/32K, плоско. Конфиг `kontur-0.3b.yaml` - `true`. `проверено`
+- **`allow_neg_eigval`.** `KonturCore` default `false`. `kontur-0.3b.yaml`, `kontur-0.3b-sft.yaml`, `kontur_launch` Kontur-0.3B - `true`. `kontur-3b.yaml` - `false`. Proxy-замер, 300 шагов, `allow_neg_eigval=true`: с `false` `‖S_t‖` bf16 растёт до 8.4e3 на 4K и 7.0e11 на 16K; с `true` - 1.05e3 / 0.97e3 / 1.04e3 на 4K/16K/32K. Kontur-3B `true` требует ablation. `проверено` proxy; Kontur-3B `требует эксперимента`.
 - **μP (Maximal Update Parameterization)** инициализация + LR привязаны к ширине; макет 0.3B → 3B почти без переподбора. `задано`
 - **Higher LR + cosine→~0** для стабилизации знаков тернарных весов; фаза-1 bf16 smoke → STE. `задано`
 
 ## Токенизатор
 
 - **kontur-tok: byte-level BPE, 32768 токенов.** `задано`
-- Корпус обучения токенизатора: 70% код + 20% англ. мануалы/RFC + 10% техн. русский. `задано`
+- Корпус обучения токенизатора: `85% code + 10% tech_docs_reasoning + 5% russian`, то же production mix `data_streaming`. Tokenizer-only mix отдельно не задаётся. `checked-in`
 - **64 зарезервированных спецтокена** под FIM + агентный протокол Телеграф. `задано`
 - FIM; версионирование токенизатора (влияет на дистилляцию и воспроизводимость). `задано`
 
@@ -64,7 +64,7 @@
 ## Обучение
 
 - **4 фазы:** (1) 0.3B: локальный proxy-gate (часы) + pretrain 2B токенов на Colab (STE с нуля); (2) фаза-2 на 3B Colab (pretrain + distillation), **~70B качественных токенов**, μP; (3) SFT Телеграф 50–100K по успешной компиляции; (4) RLVR/GRPO. `задано`
-- **Token budget ~70B** (около Chinchilla 20×N для ~3.5B; distillation-подвыборка внутри); стартовать с фазы-1, число проверяется по loss/оценке. `цель`
+- **Token budget ~70B** (около Chinchilla 20×N для ~3.575B; distillation-подвыборка внутри); стартовать с фазы-1, число проверяется по loss/оценке. `цель`
 - **Оптимизатор AdamW**, fp32; LR/schedule/warmup/grad-clip/seq-len/batch - в [training/optimization.md](training/optimization.md); μP-множители. `задано`
 - **Checkpointing:** fp32-shadow + AdamW + позиция в шарде; **Colab: на Google Drive каждые 10–15 мин / N шагов, auto-resume**, ротация N; ~12h-сессии, нет background. `задано`
 - **Distillation = sequence-level + CE.** Учитель генерирует/фильтрует текст + разборы + патчи. **Logit-KL только если учитель на том же `kontur-tok`.** forward-KL top-k хранение/streaming. `задано`

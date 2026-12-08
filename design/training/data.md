@@ -19,7 +19,7 @@
 
 **Источники проверены 2026-12-07 анонимным streaming**: работают `codeparrot/codeparrot-clean`, `HuggingFaceFW/fineweb-edu`, `HuggingFaceFW/fineweb-2`, `common-pile/peS2o`, `open-web-math/open-web-math`, `HuggingFaceTB/cosmopedia`, `IlyaGusev/saiga_scored`, `bigcode/commitpackft` (только через `data_files` jsonl: repo-скрипт не грузится в `datasets` 5.x). Gated без токена: `bigcode/starcoderdata`, `bigcode/the-stack-v2-dedup`. Скриптовые и потому недоступные: `peS2o` (оригинал), `commitpackft` (как датасет), `codeparrot/github-code`, `code_search_net`. `VERIFY_IN_COLAB` для gated.
 
-**Два режима пайплайна:** `local` (рекурсивно локальные директории; smoke + сборка словаря; исключение бинарников/`.git`/сборочных артефактов/lockfiles; gzip+man) и `streaming` (HF `datasets streaming=True`, без скачивания всего; `interleave` 70/20/10; одна команда; выгрузка шардов + manifest + kontur-tok + checkpoints на Google Drive). Выход одинаковый: filtering→`kontur-tok`→uint16-`.bin`→manifest→`read_batch`, holdout отдельно, `tok_version`. `kontur-core/src/corpus.py`, `kontur-core/src/kontur_tok.py`, `kontur-core/src/corpus_streaming.py`.
+**Два режима пайплайна:** `local` (рекурсивно локальные директории; smoke + сборка словаря; исключение бинарников/`.git`/сборочных артефактов/lockfiles; gzip+man) и `streaming` (HF `datasets streaming=True`, без скачивания всего; `interleave` `85/10/5`; одна команда; выгрузка шардов + manifest + kontur-tok + checkpoints на Google Drive). Выход одинаковый: filtering→`kontur-tok`→uint16-`.bin`→manifest→`read_batch`, holdout отдельно, `tok_version`. `kontur-core/src/corpus.py`, `kontur-core/src/kontur_tok.py`, `kontur-core/src/corpus_streaming.py`.
 
 Фаза-1 pretrain 0.3B: 2B токенов на Colab (STE), шарды строятся на 10B. `задано`
 
@@ -49,4 +49,4 @@
 ## Ограничения
 
 - ~70B - цель; число токенов vs качество пересчитывается по loss/оценке после фазы-1.
-- Тернарный 3.5B на ~70B + distillation - `не проверено`; BitNet-референсы используют существенно больше токенов.
+- Тернарный 3.575B на ~70B + distillation - `не проверено`; BitNet-референсы используют существенно больше токенов.

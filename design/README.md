@@ -1,16 +1,12 @@
-# Kontur - спецификация
+# Kontur - design notes
 
-> [!WARNING]
-> Этот раздел сгенерирован и сильно отредактирован LLM. Не проверено вручную построчно; читать с оглядкой.
-> Математика сверялась с референсом, но всё равно лучше перепроверять перед использованием.
+Kontur - local coding model на рекуррентно-ассоциативном ядре. `design/` содержит архитектуру, обучение, inference, agent/eval research. Текущая запускаемая документация - [README](../README.md), [RUNBOOK](../RUNBOOK.md), checked-in code/configs/tests.
 
-Kontur - локальная кодинг-модель на рекуррентно-ассоциативном ядре. Этот каталог `design/` - полная спецификация: архитектура, обучение, инференс, агентная среда, оценка.
-
-Модель: **Kontur-3B** (~3.5B параметров всего; ~3.32B тернарных + ~0.25B bf16; см. [architecture/sizing.md](architecture/sizing.md)). Архитектура семейства - **Kontur-Core**. Компоненты: `konturd` (инференс-демон, C11+CUDA, UNIX-сокет), `kontur-cli` (агент), `kontur-tok` (токенизатор), протокол **Телеграф**.
+Target модель **Kontur-3B**: `3,575,127,808` params total; ~3.322B ternary + ~0.253B bf16; см. [architecture/sizing.md](architecture/sizing.md). Архитектура - **Kontur-Core**. Current checked-in model `Kontur-0.3B`; pretrain/SFT pipeline exists; trained checkpoint нет. `kontur-tok` implemented. `konturd`, `kontur-cli`, `.kstate`, FSM constrained decoding - planned, not checked-in. Checked-in `kontur-core/src/agent.py`, `telegraf`, evals, sandbox. `kontur-cli` в docs - target name, actual agent - `kontur-core/src/agent.py`. Protocol **Телеграф**.
 
 ## Статус
 
-`draft` - спецификация собирается; числа и формулы размечены статусами ниже. Ничего не реализовано и не обучено в рамках этого каталога.
+`draft`. Current / prototype / planned / measured / target explicitly separated. Checked-in tests/dry-runs prove code paths, not trained model quality. Numbers/formulas marked below; don't treat `задано` as measured. Source of truth for current runs - README/RUNBOOK + configs.
 
 ### Легенда статусов
 
@@ -99,4 +95,4 @@ design/
 
 ## Ограничения
 
-- Тернарная `b1.58` + Gated DeltaNet-2 + 3.5B на небольшом token budget - **не подтверждённая комбинация**; гейтится фазой-1 smoke и абляциями ([evaluation.md](evaluation.md)).
+- Тернарная `b1.58` + Gated DeltaNet-2 + 3.575B на небольшом token budget - **не подтверждённая комбинация**; гейтится фазой-1 smoke и абляциями ([evaluation.md](evaluation.md)).

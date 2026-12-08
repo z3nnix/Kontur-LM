@@ -17,12 +17,12 @@
 Смесь `задано`:
 
 ```text
-70%  код (системный и прикладной):
-     C, C++, Go, Rust, x86_64/RISC-V asm, Python, shell, Makefile/CMake/ld-скрипты, …
-20%  техническая документация и рассуждения:
+85%  код (системный и прикладной):
+     C, C++, Go, Rust, Python, shell, Makefile, CMake, TypeScript, JavaScript, Java, diffs, …
+10%  техническая документация и рассуждения:
      мануалы/RFC, fineweb-edu CS, peS2o, Q&A/StackExchange, GitHub Issues/PR, commitpackft,
      связка неформальная постановка -> техрешение
-10%  русский язык:
+5%   русский язык:
      технический + живой разговорный/диалоговый, блоги/форумы/баг-репорты (fineweb-2 rus_Cyrl), не только энциклопедии
 ```
 

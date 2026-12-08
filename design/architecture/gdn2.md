@@ -100,7 +100,7 @@ total ≈ ~55 MB fp32   (или ~28 MB bf16-state + conv)
 
 Родной переключатель референса GDN-2: `allow_neg_eigval=True` → `b_t := b_t·2`, т.е. `b_t ∈ (0,2)^{d_k}`. Отрицательные eigenvalue в `(I − k (b⊙k)^T)` дают дополнительную **state-tracking**-способность (см. arXiv:2411.12537). `w_t` остаётся `(0,1)`. `проверено` (код референса)
 
-**В Kontur: по умолчанию выключено** (`b_t ∈ (0,1)`); включать как **абляцию**. `требует эксперимента`
+**Библиотечный `KonturCore` default выключен** (`b_t ∈ (0,1)`); конкретный запуск смотреть в config. Kontur-0.3B `allow_neg_eigval=true`; Kontur-3B reference `allow_neg_eigval=false`. Изменение Kontur-3B - ablation. `требует эксперимента`
 
 ## `β∈(0,2)` - НЕ используем
 

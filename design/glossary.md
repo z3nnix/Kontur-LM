@@ -3,7 +3,7 @@
 | Термин | Определение |
 | --- | --- |
 | Kontur | Проект. |
-| Kontur-3B | Модель ~3.5B параметров на Kontur-Core. |
+| Kontur-3B | Модель ~3.575B параметров на Kontur-Core. |
 | Kontur-Core | Рекуррентно-ассоциативная архитектура: 32 слоя, Gated DeltaNet-2 + SwiGLU BitLinear, O(1)-состояние. |
 | Gated DeltaNet (GDN-1) | Линейное attention с gated delta rule; `S_t = α_t S_{t-1}(I − β_t k_t k_tᵀ) + β_t v_t k_tᵀ`; `α∈(0,1)`, `β∈(0,1)`. |
 | Gated DeltaNet-2 (GDN-2) | `S_t = (I − k_t (b_t ⊙ k_t)ᵀ) D_t S_{t-1} + k_t (w_t ⊙ v_t)ᵀ`; channel-wise `D_t=Diag(α_t)`; `b_t∈(0,1)^{d_k}`, `w_t∈(0,1)^{d_v}`; arXiv:2605.22791. |
