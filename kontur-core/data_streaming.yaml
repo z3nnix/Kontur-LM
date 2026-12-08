@@ -1,14 +1,12 @@
 # kontur data pipeline - streaming mode (Google Colab, HF datasets streaming=True)
-# 70% code / 20% technical docs / 10% technical + conversational Russian, measured in tokens.
-# Run `colab_setup.py --tokens 5e8` for the 0.3B smoke, `--tokens 5e9` for the stretch run.
-# If a dataset name/split/config/field changes, the builder logs source_error and continues.
-#
-# Code: codeparrot/codeparrot-clean is ungated Python and always works; bigcode/starcoderdata
-# adds the other languages but is gated=auto (accept terms on the dataset page + HF_TOKEN).
-# Without starcoderdata access the run still builds, Python-only, and logs source_error per language.
+# Mix for the junior model: 85% code/diffs, 10% technical docs/reasoning, 5% Russian.
+# Build 10B tokens so the training budget can grow without rebuilding: `--tokens 1e10`.
+# Training starts at 2B (configs/kontur-0.3b.yaml: tokens_total).
+# Sources marked `required: true` abort the build instead of silently producing a Python-only mix.
+# Do not reorder sources between sessions: resume keys include the source index.
 mode: streaming
 seed: 0
-total_tokens: 500000000
+total_tokens: 10000000000
 shard_tokens: 50000000
 save_every_docs: 20000
 n_vocab: 32768
@@ -25,9 +23,9 @@ kontur_tok: /content/drive/MyDrive/kontur/kontur-tok.json
 output_dir: /content/drive/MyDrive/kontur/shards
 
 mix:
-  code: 0.70
-  tech_docs_reasoning: 0.20
-  russian: 0.10
+  code: 0.85
+  tech_docs_reasoning: 0.10
+  russian: 0.05
 
 code_languages:
   - C
@@ -57,68 +55,156 @@ sources:
       data_dir: c
       split: train
       text_field: content
-      license_field: license
+      strip_starcoder_tags: true
       weight: 1.0
+      required: true
     - dataset: bigcode/starcoderdata
       data_dir: cpp
       split: train
       text_field: content
-      license_field: license
+      strip_starcoder_tags: true
       weight: 1.0
+      required: true
     - dataset: bigcode/starcoderdata
       data_dir: go
       split: train
       text_field: content
-      license_field: license
+      strip_starcoder_tags: true
       weight: 1.0
+      required: true
     - dataset: bigcode/starcoderdata
       data_dir: rust
       split: train
       text_field: content
-      license_field: license
+      strip_starcoder_tags: true
       weight: 1.0
+      required: true
     - dataset: bigcode/starcoderdata
       data_dir: python
       split: train
       text_field: content
-      license_field: license
+      strip_starcoder_tags: true
       weight: 1.0
+      required: true
     - dataset: bigcode/starcoderdata
       data_dir: shell
       split: train
       text_field: content
-      license_field: license
+      strip_starcoder_tags: true
       weight: 1.0
+      required: true
     - dataset: bigcode/starcoderdata
       data_dir: makefile
       split: train
       text_field: content
-      license_field: license
+      strip_starcoder_tags: true
       weight: 1.0
+      required: true
     - dataset: bigcode/starcoderdata
       data_dir: cmake
       split: train
       text_field: content
-      license_field: license
+      strip_starcoder_tags: true
       weight: 1.0
+      required: true
     - dataset: bigcode/starcoderdata
       data_dir: typescript
       split: train
       text_field: content
-      license_field: license
+      strip_starcoder_tags: true
       weight: 1.0
+      required: true
     - dataset: bigcode/starcoderdata
       data_dir: javascript
       split: train
       text_field: content
-      license_field: license
+      strip_starcoder_tags: true
       weight: 1.0
+      required: true
     - dataset: bigcode/starcoderdata
       data_dir: java
       split: train
       text_field: content
+      strip_starcoder_tags: true
+      weight: 1.0
+      required: true
+    - dataset: bigcode/commitpackft
+      loader: json
+      data_files: https://huggingface.co/datasets/bigcode/commitpackft/resolve/main/data/c/data.jsonl
+      split: train
+      format: diff
       license_field: license
       weight: 1.0
+    - dataset: bigcode/commitpackft
+      loader: json
+      data_files: https://huggingface.co/datasets/bigcode/commitpackft/resolve/main/data/c%2B%2B/data.jsonl
+      split: train
+      format: diff
+      license_field: license
+      weight: 1.0
+    - dataset: bigcode/commitpackft
+      loader: json
+      data_files: https://huggingface.co/datasets/bigcode/commitpackft/resolve/main/data/go/data.jsonl
+      split: train
+      format: diff
+      license_field: license
+      weight: 1.0
+    - dataset: bigcode/commitpackft
+      loader: json
+      data_files: https://huggingface.co/datasets/bigcode/commitpackft/resolve/main/data/rust/data.jsonl
+      split: train
+      format: diff
+      license_field: license
+      weight: 1.0
+    - dataset: bigcode/commitpackft
+      loader: json
+      data_files: https://huggingface.co/datasets/bigcode/commitpackft/resolve/main/data/python/data.jsonl
+      split: train
+      format: diff
+      license_field: license
+      weight: 0.5
+    - dataset: bigcode/commitpackft
+      loader: json
+      data_files: https://huggingface.co/datasets/bigcode/commitpackft/resolve/main/data/typescript/data.jsonl
+      split: train
+      format: diff
+      license_field: license
+      weight: 0.5
+    - dataset: bigcode/commitpackft
+      loader: json
+      data_files: https://huggingface.co/datasets/bigcode/commitpackft/resolve/main/data/javascript/data.jsonl
+      split: train
+      format: diff
+      license_field: license
+      weight: 0.5
+    - dataset: bigcode/commitpackft
+      loader: json
+      data_files: https://huggingface.co/datasets/bigcode/commitpackft/resolve/main/data/java/data.jsonl
+      split: train
+      format: diff
+      license_field: license
+      weight: 0.5
+    - dataset: bigcode/commitpackft
+      loader: json
+      data_files: https://huggingface.co/datasets/bigcode/commitpackft/resolve/main/data/shell/data.jsonl
+      split: train
+      format: diff
+      license_field: license
+      weight: 0.3
+    - dataset: bigcode/commitpackft
+      loader: json
+      data_files: https://huggingface.co/datasets/bigcode/commitpackft/resolve/main/data/makefile/data.jsonl
+      split: train
+      format: diff
+      license_field: license
+      weight: 0.3
+    - dataset: bigcode/commitpackft
+      loader: json
+      data_files: https://huggingface.co/datasets/bigcode/commitpackft/resolve/main/data/cmake/data.jsonl
+      split: train
+      format: diff
+      license_field: license
+      weight: 0.3
   tech_docs_reasoning:
     - dataset: HuggingFaceFW/fineweb-edu
       name: sample-10BT
@@ -127,33 +213,38 @@ sources:
       score_field: score
       min_score: 3.0
       weight: 0.50
-    - dataset: HuggingFaceTB/cosmopedia
-      name: openstax
-      split: train
-      text_field: text
-      weight: 0.15
-    - dataset: HuggingFaceTB/cosmopedia
-      name: web_samples_v1
+    - dataset: common-pile/peS2o
       split: train
       text_field: text
       weight: 0.15
     - dataset: open-web-math/open-web-math
       split: train
       text_field: text
-      weight: 0.20
+      weight: 0.15
+    - dataset: HuggingFaceTB/cosmopedia
+      name: openstax
+      split: train
+      text_field: text
+      weight: 0.10
+    - dataset: HuggingFaceTB/cosmopedia
+      name: web_samples_v1
+      split: train
+      text_field: text
+      weight: 0.10
   russian:
     - dataset: HuggingFaceFW/fineweb-2
-      name: rus_Cyrl
+      loader: parquet
+      data_files: hf://datasets/HuggingFaceFW/fineweb-2@main/data/rus_Cyrl/train/*.parquet
       split: train
       text_field: text
       score_field: language_score
       min_score: 0.80
-      weight: 0.75
+      weight: 0.80
     - dataset: IlyaGusev/saiga_scored
       split: train
       text_field: messages
       format: chat
-      weight: 0.25
+      weight: 0.20
       equals_ci:
         language: russian
       equals:

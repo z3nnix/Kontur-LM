@@ -78,6 +78,8 @@ def _offline_dry_run(work):
 	return result
 
 def _colab_setup(config_path, out_drive, rebuild_tokenizer=True, total_tokens=None, sample_docs=200000, resume=True, force_tokenizer=False):
+	os.environ.setdefault("HF_HUB_DOWNLOAD_TIMEOUT", "120")
+	os.environ.setdefault("HF_HUB_ETAG_TIMEOUT", "60")
 	try:
 		from google.colab import drive, userdata
 		drive.mount("/content/drive")
@@ -116,7 +118,22 @@ def _colab_setup(config_path, out_drive, rebuild_tokenizer=True, total_tokens=No
 
 	info = build_streaming(tmp_cfg, out_dir=cfg["output_dir"], total_tokens=cfg.get("total_tokens"), resume=resume, token=token)
 	print(json.dumps({"out": info["out"], "total_tokens": info["train"]["total_tokens"], "holdout_tokens": info["holdout"]["total_tokens"] if info["holdout"] else 0, "shortfall": info["shortfall"]}, ensure_ascii=False, indent=2))
+	_report(cfg, tokenizer_path=cfg["kontur_tok"], min_tokens=int(float(cfg.get("total_tokens", 0)) * 0.98))
 	return info
+
+def _report(cfg, tokenizer_path, min_tokens):
+	from data_report import report
+	shards = cfg["output_dir"]
+	base = os.path.dirname(os.path.normpath(shards))
+	holdout = os.path.join(base, "holdout")
+	res = report(shards, holdout, tokenizer_path, min_tokens=min_tokens, mix=cfg.get("mix"))
+	path = os.path.join(base, "data_report.json")
+	with open(path, "w", encoding="utf-8") as f:
+		json.dump(res, f, ensure_ascii=False, indent=2)
+	print(json.dumps({"data_report": path, "ok": res["ok"], "errors": res["errors"], "shares": {k: round(v, 4) for k, v in res.get("shares", {}).items()}, "contamination": res.get("contamination")}, ensure_ascii=False, indent=2))
+	if not res["ok"]:
+		raise SystemExit("data gate failed: %s" % res["errors"])
+	return res
 
 def _rebuild_tokenizer(cfg, out_path, token=None, sample_docs=200000):
 	from kontur_tok import train_tokenizer_from_texts, verify_special_tokens, tok_version

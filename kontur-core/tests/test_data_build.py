@@ -157,5 +157,115 @@ class TestDataBuild(unittest.TestCase):
 		self.assertEqual(third["train"]["total_tokens"], total)
 		self.assertEqual(third["train"]["n_shards"], second["train"]["n_shards"])
 
+	def test_diff_format_renders_unified_diff(self):
+		ex = {
+			"old_file": "src/x.c",
+			"new_file": "src/x.c",
+			"old_contents": "int f(void) {\n\treturn 1;\n}\n",
+			"new_contents": "int f(void) {\n\treturn 2;\n}\n",
+			"subject": "fix: return 2",
+			"message": "fix: return 2\n\nBody text.",
+			"license": "mit",
+		}
+		cfg = {"min_bytes": 16, "max_bytes": 100000, "license_filter": True}
+		src = {"format": "diff", "license_field": "license"}
+		text = cs.doc_text(ex, src, cfg)
+		self.assertIn("fix: return 2", text)
+		self.assertIn("--- a/src/x.c", text)
+		self.assertIn("+++ b/src/x.c", text)
+		self.assertIn("-\treturn 1;", text)
+		self.assertIn("+\treturn 2;", text)
+		self.assertNotIn("Body text.", text.split("--- a/")[1])
+
+	def test_diff_format_skips_empty(self):
+		text = cs.doc_text({"old_contents": "", "new_contents": ""}, {"format": "diff"}, {"min_bytes": 1, "max_bytes": 1000})
+		self.assertEqual(text, "")
+
+	def test_load_source_with_data_files_uses_loader(self):
+		import datasets
+		calls = []
+		orig = datasets.load_dataset
+
+		def fake_load(name, **kw):
+			calls.append((name, kw))
+			return FakeIterable([{"text": "x"}])
+
+		datasets.load_dataset = fake_load
+		try:
+			cs._load_source({"dataset": "fake/json", "loader": "json", "data_files": "https://example/x.jsonl", "split": "train"}, None)
+		finally:
+			datasets.load_dataset = orig
+		self.assertEqual(len(calls), 1)
+		self.assertEqual(calls[0][0], "json")
+		self.assertEqual(calls[0][1]["data_files"], "https://example/x.jsonl")
+		self.assertTrue(calls[0][1]["streaming"])
+
+	def test_required_source_failure_raises(self):
+		def fail(src, token):
+			raise OSError("gated")
+
+		old = cs._load_source
+		cs._load_source = fail
+		try:
+			with self.assertRaises(RuntimeError):
+				cs._make_streams({"sources": {"code": [{"dataset": "x/y", "required": True}]}}, "code", None, {})
+		finally:
+			cs._load_source = old
+
+	def test_optional_source_failure_is_skipped(self):
+		def fail(src, token):
+			raise OSError("gated")
+
+		old = cs._load_source
+		cs._load_source = fail
+		try:
+			streams = cs._make_streams({"sources": {"code": [{"dataset": "x/y"}]}}, "code", None, {})
+		finally:
+			cs._load_source = old
+		self.assertEqual(streams, [])
+
+	def test_unreachable_target_terminates_with_shortfall(self):
+		import yaml
+		rows = {k: _rows(k)[:200] for k in ("fake/code", "fake/docs", "fake/ru")}
+
+		def fake_load(src, token):
+			return FakeIterable(rows[src["dataset"]])
+
+		cfg = self._cfg(400000)
+		cfg_path = os.path.join(self.root, "cfg_short.yaml")
+		with open(cfg_path, "w", encoding="utf-8") as f:
+			yaml.safe_dump(cfg, f, allow_unicode=True)
+		out = os.path.join(self.root, "short")
+		old = cs._load_source
+		cs._load_source = fake_load
+		try:
+			info = cs.build_streaming(cfg_path, out_dir=out, total_tokens=400000, resume=True)
+		finally:
+			cs._load_source = old
+		self.assertTrue(info["train"]["complete"])
+		for c in ("code", "tech_docs_reasoning", "russian"):
+			self.assertGreater(info["shortfall"][c], 0)
+
+	def test_exclude_lockfiles(self):
+		cfg = {"min_bytes": 1, "max_bytes": 100000, "exclude_lockfiles": True}
+		body = "\t\"lodash\": \"^4.0.0\"\n" * 30
+		ex = {"content": body, "path": "repo/package-lock.json"}
+		self.assertEqual(cs.doc_text(ex, {"text_field": "content"}, cfg), "")
+		ex2 = {"content": body, "path": "repo/Cargo.lock"}
+		self.assertEqual(cs.doc_text(ex2, {"text_field": "content"}, cfg), "")
+		ex3 = {"content": body, "path": "repo/Cargo.toml"}
+		self.assertNotEqual(cs.doc_text(ex3, {"text_field": "content"}, cfg), "")
+		# commitpackft-style fields
+		diff = {"old_file": "Cargo.lock", "new_file": "Cargo.lock", "old_contents": "a", "new_contents": "b"}
+		self.assertEqual(cs.doc_text(diff, {"format": "diff"}, cfg), "")
+
+	def test_strip_starcoder_tags(self):
+		ex = {"content": "<reponame>org/repo<filename>src/x.c\nint main(void) { return 0; }\n"}
+		cfg = {"min_bytes": 1, "max_bytes": 10000}
+		out = cs.doc_text(ex, {"text_field": "content", "strip_starcoder_tags": True}, cfg)
+		self.assertTrue(out.startswith("int main(void)"), out)
+		self.assertNotIn("<reponame>", out)
+		self.assertNotIn("<filename>", out)
+
 if __name__ == "__main__":
 	unittest.main()

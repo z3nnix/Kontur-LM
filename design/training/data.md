@@ -4,26 +4,24 @@
 
 ## Смесь
 
-Основная фаза-2 (структура `задано`, точные пропорции `требует эксперимента`):
-
-**Смесь `code 0.70 / tech_docs_reasoning 0.20 / russian 0.10`** (`assemble_mix`, доли нормализуются/клампятся/перемешиваются). Отфильтрованные + дедуп. `задано`
+Смесь `code 0.85 / tech_docs_reasoning 0.10 / russian 0.05` (`assemble_mix`, доли нормализуются/клампятся/перемешиваются). Отфильтрованные + дедуп. `задано` + `проверено` (код сборки)
 
 ```text
-70% code:
-   C, C++, Go, Rust, Python, shell, Makefile, CMake, x86_64/RISC-V asm, …
-   the-stack-v2-dedup / starcoderdata (строго языки; отсев minified/generated + lockfiles; license) + commitpackft (правка->дифф)
-20% tech_docs_reasoning:
-   техдоки (RFC, man, fineweb-edu CS, peS2o) + рассуждения/Q&A (StackExchange, GitHub Issues/PR, commitpackft)
-   + неформальная постановка -> техрешение; синтетические разборы; синтетические патчи (distillation.md); траектории Телеграф (позже SFT)
-10% russian:
-   fineweb-2 rus_Cyrl; технический + живой разговорный/диалоговый; блоги/форумы/баг-репорты
+85% code:
+   C, C++, Go, Rust, Python, shell, Makefile, CMake, TypeScript, JavaScript, Java
+   starcoderdata (gated; доступ + HF_TOKEN; `required: true` - без него сборка падает, а не даёт Python-only; per-file license **не** пишется, `license_field` не задаётся; заголовок `<reponame>...<filename>...` снимается `strip_starcoder_tags`)
+   + codeparrot-clean (Python, ungated) + commitpackft (правка->unified diff, `format: diff`, jsonl по языкам)
+10% tech_docs_reasoning:
+   fineweb-edu (CS) + peS2o (common-pile) + open-web-math + cosmopedia
+5% russian:
+   fineweb-2 rus_Cyrl; технический + живой разговорный (saiga_scored)
 ```
 
-**Источники подтверждаются в Colab** (имена/split/config/поля/license HF `datasets`, `streaming=True`); см. `kontur-core/data_streaming.yaml`. `VERIFY_IN_COLAB`.
+**Источники проверены 2026-12-07 анонимным streaming**: работают `codeparrot/codeparrot-clean`, `HuggingFaceFW/fineweb-edu`, `HuggingFaceFW/fineweb-2`, `common-pile/peS2o`, `open-web-math/open-web-math`, `HuggingFaceTB/cosmopedia`, `IlyaGusev/saiga_scored`, `bigcode/commitpackft` (только через `data_files` jsonl: repo-скрипт не грузится в `datasets` 5.x). Gated без токена: `bigcode/starcoderdata`, `bigcode/the-stack-v2-dedup`. Скриптовые и потому недоступные: `peS2o` (оригинал), `commitpackft` (как датасет), `codeparrot/github-code`, `code_search_net`. `VERIFY_IN_COLAB` для gated.
 
 **Два режима пайплайна:** `local` (рекурсивно локальные директории; smoke + сборка словаря; исключение бинарников/`.git`/сборочных артефактов/lockfiles; gzip+man) и `streaming` (HF `datasets streaming=True`, без скачивания всего; `interleave` 70/20/10; одна команда; выгрузка шардов + manifest + kontur-tok + checkpoints на Google Drive). Выход одинаковый: filtering→`kontur-tok`→uint16-`.bin`→manifest→`read_batch`, holdout отдельно, `tok_version`. `kontur-core/src/corpus.py`, `kontur-core/src/kontur_tok.py`, `kontur-core/src/corpus_streaming.py`.
 
-Фаза-1 smoke 0.3B: 5B токенов чистого bf16-прогона (сходимость GDN-2 + μP), затем STE. `задано`
+Фаза-1 pretrain 0.3B: 2B токенов на Colab (STE), шарды строятся на 10B. `задано`
 
 ## Фильтрация качества
 

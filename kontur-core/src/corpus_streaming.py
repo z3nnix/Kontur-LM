@@ -1,12 +1,17 @@
 import argparse
+import difflib
 import hashlib
 import json
 import os
+import re
+import time
 
 import yaml
 
 from corpus import CATEGORY_CODE, CATEGORY_RUSSIAN, CATEGORY_TECH_DOCS_REASONING, MIX_RATIOS, normalize
 from kontur_tok import SPECIAL_TOTAL, VOCAB_SIZE, ShardWriter, tok_version
+
+_STARCODER_TAGS_RE = re.compile(r"^<reponame>.*?<filename>.*?\n", re.DOTALL)
 
 def _get(example, field):
 	cur = example
@@ -43,6 +48,26 @@ def _langs_of(example, field):
 		return [str(x).lower() for x in v]
 	return [str(v).lower()] if v is not None else []
 
+_LOCKFILE_NAMES = {
+	"package-lock.json", "npm-shrinkwrap.json", "yarn.lock", "pnpm-lock.yaml", "pnpm-lock.yml",
+	"cargo.lock", "poetry.lock", "uv.lock", "gemfile.lock", "composer.lock", "pipfile.lock",
+	"go.sum", "packages.lock.json", "paket.lock", "mix.lock", "pubspec.lock", "flake.lock",
+	"podfile.lock", "bun.lockb", "bun.lock", "shrinkwrap.yaml", "dependency-reduced-pom.xml",
+}
+
+def _is_lockfile_name(name):
+	base = name.replace("\\", "/").split("/")[-1].lower()
+	if base in _LOCKFILE_NAMES:
+		return True
+	return base.endswith(".lock")
+
+def _is_lockfile(example, src):
+	for field in ("path", "file", "filename", "new_file", "old_file", "new_filename", "old_filename"):
+		v = _get(example, field)
+		if isinstance(v, str) and v.strip() and _is_lockfile_name(v.strip()):
+			return True
+	return False
+
 def _is_minified_generated(text):
 	if len(text) > 5000 and text.count("\n") == 0:
 		return True
@@ -77,6 +102,8 @@ def _load_source(src, token):
 		kwargs[k] = v
 	if token:
 		kwargs["token"] = token
+	if src.get("data_files"):
+		return datasets.load_dataset(src.get("loader", "parquet"), data_files=src["data_files"], **kwargs)
 	return datasets.load_dataset(src["dataset"], **kwargs)
 
 class SourceStream:
@@ -91,7 +118,19 @@ class SourceStream:
 		self._it = self._open(int(skip))
 
 	def _open(self, skip):
-		ds = _load_source(self.src, self.token)
+		last = None
+		for attempt in range(3):
+			try:
+				ds = _load_source(self.src, self.token)
+				last = None
+				break
+			except Exception as e:
+				last = e
+				self.retries += 1
+				if attempt < 2:
+					time.sleep(2 * (attempt + 1))
+		if last is not None:
+			raise last
 		if skip > 0:
 			if hasattr(ds, "skip"):
 				ds = ds.skip(int(skip))
@@ -120,6 +159,8 @@ def _make_streams(cfg, category, token, skip):
 			s = SourceStream(key, src, token=token, skip=skip.get(key, 0))
 		except Exception as e:
 			print(json.dumps({"event": "source_error", "category": category, "dataset": src.get("dataset"), "error": str(e)}, ensure_ascii=False), flush=True)
+			if src.get("required"):
+				raise RuntimeError("required source %s failed: %s" % (src.get("dataset"), e))
 			continue
 		out.append(s)
 	return out
@@ -141,13 +182,47 @@ def weighted_round_robin(streams):
 			print(json.dumps({"event": "source_stop", "source": s.key, "error": str(e)}, ensure_ascii=False), flush=True)
 			active.pop(idx)
 
+def _diff_text(example, src):
+	old = _text_of(example, src.get("old_field", "old_contents"))
+	new = _text_of(example, src.get("new_field", "new_contents"))
+	if not old and not new:
+		return ""
+	old_file = _text_of(example, src.get("old_file_field", "old_file")) or "a"
+	new_file = _text_of(example, src.get("new_file_field", "new_file")) or "b"
+	parts = []
+	subject = _text_of(example, "subject").strip()
+	message = _text_of(example, "message").strip()
+	if subject:
+		parts.append(subject)
+	if message and message != subject:
+		parts.append(message[:2000])
+	diff = difflib.unified_diff(
+		old.splitlines(keepends=True),
+		new.splitlines(keepends=True),
+		fromfile="a/" + old_file,
+		tofile="b/" + new_file,
+		n=3,
+	)
+	parts.append("".join(diff))
+	return "\n".join(p for p in parts if p).strip()
+
 def doc_text(example, src, cfg):
-	if src.get("format") == "chat" or src.get("text_field") == "messages":
+	if src.get("format") == "diff":
+		text = _diff_text(example, src)
+	elif src.get("format") == "chat" or src.get("text_field") == "messages":
 		text = _chat_text(_get(example, "messages"))
 	else:
 		text = _text_of(example, src.get("text_field", "text"))
 	if not text:
 		return ""
+	if src.get("strip_starcoder_tags"):
+		stripped = _STARCODER_TAGS_RE.sub("", text, count=1)
+		if stripped != text:
+			text = stripped
+		else:
+			nl = text.find("\n")
+			if nl != -1 and text.startswith("<reponame>"):
+				text = text[nl + 1:]
 	text = normalize(text)
 	langs_cfg = src.get("code_languages") or cfg.get("code_languages")
 	if src.get("lang_field") and langs_cfg:
@@ -158,6 +233,8 @@ def doc_text(example, src, cfg):
 	if n < cfg.get("min_bytes", 64) or n > cfg.get("max_bytes", 1_000_000):
 		return ""
 	if cfg.get("exclude_minified_generated") and _is_minified_generated(text):
+		return ""
+	if cfg.get("exclude_lockfiles") and _is_lockfile(example, src):
 		return ""
 	if cfg.get("license_filter") and not _license_ok(example, src):
 		return ""
@@ -279,7 +356,7 @@ def build_streaming(config_path, out_dir=None, total_tokens=None, resume=True, t
 			else:
 				train_writer.add_doc(ids, category=c, state=snap)
 				done[c] = int(train_writer.per_category.get(c, 0))
-		if not progressed and all(c in exhausted for c in cats):
+		if not progressed and all(done[c] >= targets[c] or c in exhausted for c in cats):
 			break
 
 	train_writer.flush()
@@ -324,7 +401,7 @@ def sample_texts(cfg, n_docs=200000, token=None, dedup=True):
 			progressed = True
 			got[c] += 1
 			yield text
-		if not progressed:
+		if not progressed and all(got[c] >= quotas[c] for c in cats):
 			break
 
 def main():
