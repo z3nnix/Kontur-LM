@@ -1,0 +1,1 @@
+In taskmod.py, change value() to return 18 instead of 17. Keep everything else unchanged.

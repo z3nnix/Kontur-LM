@@ -1,0 +1,1 @@
+In taskmod.py, change value() to return 1 instead of 0. Keep everything else unchanged.

@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-08",
+  "phase": "6/7 agent + eval harness",
+  "tests_total": 56,
+  "tests_ok": true,
+  "agent": {
+    "commands": [
+      "think",
+      "grep",
+      "peek",
+      "patch",
+      "build"
+    ],
+    "grep": "rg or Python regex; safe relative path; output cap; hidden dirs .git/.venv skipped",
+    "peek": "file:start-end or symbol; safe path; context; output cap",
+    "patch": "anchor patch; unified diff; removed block; anchor insertion; safe path; LF/CRLF-ish preservation for anchor; short patches",
+    "build": "subprocess; timeout; output cap; scrubbed env; temp repo; no secrets; allowlist; CPU/RAM/FSIZE rlimits; kill process group on timeout; no-network attempts bwrap/unshare with honest fallback",
+    "tool_result": "render_tool_result; escaping; ok/error; separate; transcript; retry",
+    "retry": "format; empty; peek; patch; build; max_turns; retry count",
+    "format_validity": "measured",
+    "patch_apply": "measured",
+    "build_ok": "measured",
+    "tests_pass": "measured",
+    "turns": "measured"
+  },
+  "eval_tasks": {
+    "n_tasks": 30,
+    "language": "Python + hidden unittest",
+    "disjoint_from_sft": true,
+    "per_task_files": [
+      "task.md",
+      "setup",
+      "hidden",
+      "tasks.json"
+    ],
+    "scripted_perfect_result": {
+      "n_tasks": 30,
+      "format_validity": 1.0,
+      "patch_apply": 1.0,
+      "tests_pass": 1.0,
+      "build_ok_if_scripted_build_before_hidden": "not_required_for_tests_pass"
+    }
+  },
+  "eval_agent": [
+    "format_validity",
+    "patch_apply",
+    "build_ok",
+    "tests_pass",
+    "turns",
+    "retries",
+    "pass@1",
+    "JSON",
+    "transcripts optional",
+    "scripted mode"
+  ],
+  "eval_code": [
+    "FIM exact match",
+    "compile rate",
+    "pass@1",
+    "Python compile",
+    "C/C++ optional",
+    "default 30",
+    "scripted mode"
+  ],
+  "truth": "local verification uses scripted perfect model, not trained checkpoint; harness on untrained model implemented but CUDA checkpoint run not measured; no-network enforcement depends bwrap/unshare availability, otherwise scrubbed-env+allowlist+timeouts"
+}

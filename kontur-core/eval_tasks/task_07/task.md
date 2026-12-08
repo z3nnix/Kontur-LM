@@ -1,0 +1,1 @@
+In taskmod.py, change value() to return 7 instead of 6. Keep everything else unchanged.

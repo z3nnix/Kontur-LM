@@ -1,0 +1,422 @@
+[
+ {
+  "id": "task_01",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 1 instead of 0. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 0\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 1)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ },
+ {
+  "id": "task_02",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 2 instead of 1. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 1\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 2)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ },
+ {
+  "id": "task_03",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 3 instead of 2. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 2\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 3)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ },
+ {
+  "id": "task_04",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 4 instead of 3. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 3\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 4)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ },
+ {
+  "id": "task_05",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 5 instead of 4. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 4\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 5)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ },
+ {
+  "id": "task_06",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 6 instead of 5. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 5\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 6)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ },
+ {
+  "id": "task_07",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 7 instead of 6. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 6\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 7)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ },
+ {
+  "id": "task_08",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 8 instead of 7. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 7\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 8)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ },
+ {
+  "id": "task_09",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 9 instead of 8. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 8\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 9)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ },
+ {
+  "id": "task_10",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 10 instead of 9. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 9\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 10)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ },
+ {
+  "id": "task_11",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 11 instead of 10. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 10\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 11)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ },
+ {
+  "id": "task_12",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 12 instead of 11. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 11\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 12)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ },
+ {
+  "id": "task_13",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 13 instead of 12. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 12\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 13)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ },
+ {
+  "id": "task_14",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 14 instead of 13. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 13\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 14)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ },
+ {
+  "id": "task_15",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 15 instead of 14. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 14\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 15)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ },
+ {
+  "id": "task_16",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 16 instead of 15. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 15\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 16)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ },
+ {
+  "id": "task_17",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 17 instead of 16. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 16\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 17)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ },
+ {
+  "id": "task_18",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 18 instead of 17. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 17\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 18)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ },
+ {
+  "id": "task_19",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 19 instead of 18. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 18\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 19)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ },
+ {
+  "id": "task_20",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 20 instead of 19. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 19\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 20)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ },
+ {
+  "id": "task_21",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 21 instead of 20. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 20\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 21)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ },
+ {
+  "id": "task_22",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 22 instead of 21. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 21\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 22)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ },
+ {
+  "id": "task_23",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 23 instead of 22. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 22\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 23)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ },
+ {
+  "id": "task_24",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 24 instead of 23. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 23\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 24)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ },
+ {
+  "id": "task_25",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 25 instead of 24. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 24\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 25)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ },
+ {
+  "id": "task_26",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 26 instead of 25. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 25\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 26)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ },
+ {
+  "id": "task_27",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 27 instead of 26. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 26\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 27)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ },
+ {
+  "id": "task_28",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 28 instead of 27. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 27\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 28)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ },
+ {
+  "id": "task_29",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 29 instead of 28. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 28\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 29)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ },
+ {
+  "id": "task_30",
+  "language": "Python",
+  "task": "In taskmod.py, change value() to return 30 instead of 29. Keep everything else unchanged.",
+  "setup_files": {
+   "taskmod.py": "def value():\n\treturn 29\n"
+  },
+  "test_command": "python -m unittest",
+  "hidden_test_files": {
+   "test_task.py": "import unittest\nimport taskmod\n\nclass HiddenTest(unittest.TestCase):\n    def test_value(self):\n        self.assertEqual(taskmod.value(), 30)\n    def test_other(self):\n        self.assertEqual(type(taskmod.value()).__name__, \"int\")\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+  },
+  "source": "hand-authored hidden test; disjoint from SFT",
+  "disjoint_from_sft": true
+ }
+]
