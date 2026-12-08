@@ -1,0 +1,131 @@
+{
+  "event": "mini_run_dry_run",
+  "commands": {
+    "A_data": [
+      "$REPO_ROOT/kontur-core/.venv/bin/python",
+      "$REPO_ROOT/kontur-core/kontur_launch.py",
+      "--repo-dir",
+      "$REPO_ROOT",
+      "--work-dir",
+      "$MINI_WORK",
+      "--service",
+      "auto",
+      "--session-hours",
+      "11.0",
+      "--stop-margin-minutes",
+      "20.0",
+      "--skip-pip",
+      "--no-train",
+      "--data-tokens",
+      "20000000"
+    ],
+    "B_pretrain": [
+      "$REPO_ROOT/kontur-core/.venv/bin/python",
+      "$REPO_ROOT/kontur-core/kontur_launch.py",
+      "--repo-dir",
+      "$REPO_ROOT",
+      "--work-dir",
+      "$MINI_WORK",
+      "--service",
+      "auto",
+      "--session-hours",
+      "11.0",
+      "--stop-margin-minutes",
+      "20.0",
+      "--skip-pip",
+      "--no-data",
+      "--tokens-total",
+      "20000000"
+    ],
+    "C_build_sft": [
+      "$REPO_ROOT/kontur-core/.venv/bin/python",
+      "$REPO_ROOT/kontur-core/src/build_sft.py",
+      "--out",
+      "$MINI_WORK/sft",
+      "--n-seeds",
+      "100",
+      "--n-procedural",
+      "1000",
+      "--holdout-frac",
+      "0.02"
+    ],
+    "C_train_sft": [
+      "$REPO_ROOT/kontur-core/.venv/bin/python",
+      "$REPO_ROOT/kontur-core/src/train_sft.py",
+      "--config",
+      "$MINI_WORK/kontur-0.3b-sft.mini.yaml"
+    ],
+    "D_eval": [
+      [
+        "$REPO_ROOT/kontur-core/.venv/bin/python",
+        "$REPO_ROOT/kontur-core/src/eval.py",
+        "--kontur-tok",
+        "$MINI_WORK/kontur-tok.json",
+        "--shards",
+        "$MINI_WORK/shards",
+        "--holdout",
+        "$MINI_WORK/holdout",
+        "--out",
+        "$MINI_WORK/ckpt",
+        "--max-batches",
+        "32",
+        "--gen-tokens",
+        "64",
+        "--out-json",
+        "$MINI_WORK/eval.json"
+      ],
+      [
+        "$REPO_ROOT/kontur-core/.venv/bin/python",
+        "$REPO_ROOT/kontur-core/src/eval_agent.py",
+        "--kontur-tok",
+        "$MINI_WORK/kontur-tok.json",
+        "--ckpt",
+        "$MINI_WORK/sft_ckpt/latest.pt",
+        "--tasks",
+        "$REPO_ROOT/kontur-core/eval_tasks",
+        "--max-tasks",
+        "30",
+        "--out-json",
+        "$MINI_WORK/agent_eval.json"
+      ],
+      [
+        "$REPO_ROOT/kontur-core/.venv/bin/python",
+        "$REPO_ROOT/kontur-core/src/eval_code.py",
+        "--kontur-tok",
+        "$MINI_WORK/kontur-tok.json",
+        "--ckpt",
+        "$MINI_WORK/sft_ckpt/latest.pt",
+        "--max-tasks",
+        "30",
+        "--out-json",
+        "$MINI_WORK/code_eval.json"
+      ]
+    ],
+    "E_demo": [
+      "$REPO_ROOT/kontur-core/.venv/bin/python",
+      "$REPO_ROOT/kontur-core/src/agent.py",
+      "--kontur-tok",
+      "$MINI_WORK/kontur-tok.json",
+      "--ckpt",
+      "$MINI_WORK/sft_ckpt/latest.pt",
+      "--repo",
+      "$MINI_WORK/demo_repo",
+      "--task",
+      "Inspect hello.c and run a build if useful. Keep it unchanged if it already works.",
+      "--max-turns",
+      "8",
+      "--transcript",
+      "$MINI_WORK/demo_transcript.json"
+    ]
+  },
+  "estimate": {
+    "pretrain_tokens": 20000000,
+    "sft_tokens": 5000000,
+    "pretrain_hours_at_1740_tok_s": 3.1928480204342273,
+    "pretrain_hours_at_1157_tok_s": 4.8016901949486215,
+    "sft_hours_at_1740_tok_s": 0.7982120051085568,
+    "ccu_estimate_pretrain_at_1740": 3.1928480204342273
+  },
+  "work_dir": "$MINI_WORK",
+  "kind": "local dry-run; no GPU training; commands verified; rendered for Colab/Kaggle"
+}
