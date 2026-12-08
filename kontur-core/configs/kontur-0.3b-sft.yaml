@@ -1,0 +1,40 @@
+# Kontur-0.3B Telegraf SFT. Pretrain checkpoint supplies tok_version-compatible weights.
+d_model: 768
+n_layers: 32
+n_heads: 6
+d_head: 128
+d_ff: 1664
+mup_base_width: 768
+mup_base_d_ff: 1664
+bitlinear: true
+allow_neg_eigval: true
+
+kontur_tok: /content/drive/MyDrive/kontur/kontur-tok.json
+sft_data: /content/drive/MyDrive/kontur/sft/sft_train.jsonl
+sft_holdout: /content/drive/MyDrive/kontur/sft/sft_holdout.jsonl
+out: /content/drive/MyDrive/kontur/sft_ckpt
+resume_from: /content/drive/MyDrive/kontur/ckpt/latest.pt
+
+seq_len: 4096
+micro_batch: 1
+accum: 8
+epochs: 3
+tokens_total: 1000000
+lr: 3.0e-4
+end_lr: 0.0
+warmup: 50
+b1: 0.9
+b2: 0.95
+weight_decay: 0.0
+grad_clip: 1.0
+amp_bf16: true
+activation_checkpointing: true
+
+ckpt_every_minutes: 10
+keep: 2
+auto_resume: true
+max_hours: 11
+stop_margin_minutes: 20
+log_every: 10
+eval_batches: 32
+seed: 0

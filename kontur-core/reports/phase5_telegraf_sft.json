@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-08",
+  "phase": "4.5 + phase5; phase5 report",
+  "commit_phase4_5": "00ccdad",
+  "tests_total": 49,
+  "tests_ok": true,
+  "telegraf": {
+    "tags": [
+      "think",
+      "grep",
+      "peek",
+      "patch",
+      "build"
+    ],
+    "render": [
+      "system",
+      "user",
+      "tool_result",
+      "assistant"
+    ],
+    "validator": [
+      "closed tags",
+      "unknown tags",
+      "nesting",
+      "patch @@",
+      "patch -/+",
+      "empty fields",
+      "raw reserved",
+      "escape",
+      "peek-before-patch"
+    ],
+    "escape": "insert U+200B after '<' before '|' in non-assistant payloads; render_assistant emits Telegraf",
+    "golden_vectors": "tests/test_telegraf_sft.py",
+    "loss_mask": "assistant-only; system/user/tool_result masked=0; shifted targets mask=mask[1:]; unit test poisoned unmasked logits; test masked target changes loss; test unmasked don't",
+    "rendering": "render_system/render_user/render_assistant/render_tool_result",
+    "specials": "kontur_tok TELEGRAPH + reserved"
+  },
+  "build_sft": {
+    "n_seeds": 100,
+    "seed_file": "kontur-core/data/sft_seeds.json",
+    "source": "repo-authored + procedural + optional public reformat; verified_build=false unless externally verified",
+    "n_procedural_default": 1000,
+    "procedural": "grep→peek→patch→build; disjoint `synthetic` prefix",
+    "public_reformat": "messages + instruction/input/output + roles; validation filters invalid Telegraf; called with --input-jsonl",
+    "filter": [
+      "format",
+      "peek-before-patch",
+      "patch anchors",
+      "reserved escaping",
+      "size",
+      "dedup",
+      "optional require-verified",
+      "source status"
+    ],
+    "train_holdout": [
+      "sft_train.jsonl",
+      "sft_holdout.jsonl",
+      "sft.jsonl",
+      "build_sft_report.json"
+    ],
+    "truth": "100 repo-authored seed trajectories are included; procedural seeds generated for coverage; `require_verified` filters unverified but phase does not claim 100 externally verified builds"
+  },
+  "train_sft": {
+    "config": "kontur-0.3b-sft.yaml",
+    "resume_from": "pretrain checkpoint; model-only warm start; auto_resume output checkpoint prioritized; corrupt fallback; tok_version check",
+    "packing": 4096,
+    "tokens_total": 1000000,
+    "lr": 0.0003,
+    "micro_batch": 1,
+    "accum": 8,
+    "epochs": 3,
+    "holdout": "sft_holdout.jsonl; eval_loss/masked tokens",
+    "checkpoint": [
+      "save_checkpoint atomic+fsync",
+      "keep",
+      "auto_resume",
+      "max_hours",
+      "stop_at",
+      "stop_margin_minutes",
+      "ckpt_every_minutes",
+      "checkpoint_version",
+      "mup=muP-width-v2-sft",
+      "S_norm phase4 helper available"
+    ],
+    "dry_run": "`train_sft --dry-run`; rendered; packed; mask checked; no CUDA",
+    "local_dry_run": "passed",
+    "sft_loss_drop_1m": "requires CUDA + real pretrain checkpoint + verified SFT data; not measured locally"
+  }
+}

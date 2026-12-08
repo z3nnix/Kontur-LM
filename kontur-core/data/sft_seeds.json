@@ -1,0 +1,5402 @@
+[
+ {
+  "id": "hand_0000",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_000.c, change seed_fn_000 to return 1 instead of 0. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_000, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_000 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_000.c\n1:seed_fn_000",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_000.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_000.c\nint seed_fn_000(void) {\n\treturn 0;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_000.c\n@@ seed_fn_000\n- \treturn 0;\n+ \treturn 1;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0001",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_001.c, change seed_fn_001 to return 2 instead of 1. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_001, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_001 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_001.c\n1:seed_fn_001",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_001.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_001.c\nint seed_fn_001(void) {\n\treturn 1;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_001.c\n@@ seed_fn_001\n- \treturn 1;\n+ \treturn 2;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0002",
+  "language": "Python",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_002.py, change seed_fn_002 to return 3 instead of 2. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_002, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_002 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_002.py\n1:seed_fn_002",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_002.py<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_002.py\ndef seed_fn_002():\n\treturn 2\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_002.py\n@@ seed_fn_002\n- \treturn 2\n+ \treturn 3\n<|/patch|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0003",
+  "language": "Go",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_003.go, change seed_fn_003 to return 4 instead of 3. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_003, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_003 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_003.go\n1:seed_fn_003",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_003.go<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_003.go\npackage main\n\nfunc seed_fn_003() int { return 3 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_003.go\n@@ seed_fn_003\n- func seed_fn_003() int { return 3 }\n+ func seed_fn_003() int { return 4 }\n<|/patch|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0004",
+  "language": "Rust",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_004.rs, change seed_fn_004 to return 5 instead of 4. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_004, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_004 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_004.rs\n1:seed_fn_004",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_004.rs<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_004.rs\nfn seed_fn_004() -> i32 { 4 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_004.rs\n@@ seed_fn_004\n- fn seed_fn_004() -> i32 { 4 }\n+ fn seed_fn_004() -> i32 { 5 }\n<|/patch|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0005",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_005.c, change seed_fn_005 to return 6 instead of 5. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_005, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_005 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_005.c\n1:seed_fn_005",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_005.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_005.c\nint seed_fn_005(void) {\n\treturn 5;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_005.c\n@@ seed_fn_005\n- \treturn 5;\n+ \treturn 6;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0006",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_006.c, change seed_fn_006 to return 7 instead of 6. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_006, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_006 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_006.c\n1:seed_fn_006",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_006.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_006.c\nint seed_fn_006(void) {\n\treturn 6;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_006.c\n@@ seed_fn_006\n- \treturn 6;\n+ \treturn 7;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0007",
+  "language": "Python",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_007.py, change seed_fn_007 to return 8 instead of 7. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_007, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_007 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_007.py\n1:seed_fn_007",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_007.py<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_007.py\ndef seed_fn_007():\n\treturn 7\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_007.py\n@@ seed_fn_007\n- \treturn 7\n+ \treturn 8\n<|/patch|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0008",
+  "language": "Go",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_008.go, change seed_fn_008 to return 9 instead of 8. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_008, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_008 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_008.go\n1:seed_fn_008",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_008.go<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_008.go\npackage main\n\nfunc seed_fn_008() int { return 8 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_008.go\n@@ seed_fn_008\n- func seed_fn_008() int { return 8 }\n+ func seed_fn_008() int { return 9 }\n<|/patch|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0009",
+  "language": "Rust",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_009.rs, change seed_fn_009 to return 10 instead of 9. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_009, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_009 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_009.rs\n1:seed_fn_009",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_009.rs<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_009.rs\nfn seed_fn_009() -> i32 { 9 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_009.rs\n@@ seed_fn_009\n- fn seed_fn_009() -> i32 { 9 }\n+ fn seed_fn_009() -> i32 { 10 }\n<|/patch|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0010",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_010.c, change seed_fn_010 to return 11 instead of 10. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_010, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_010 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_010.c\n1:seed_fn_010",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_010.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_010.c\nint seed_fn_010(void) {\n\treturn 10;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_010.c\n@@ seed_fn_010\n- \treturn 10;\n+ \treturn 11;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0011",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_011.c, change seed_fn_011 to return 12 instead of 11. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_011, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_011 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_011.c\n1:seed_fn_011",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_011.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_011.c\nint seed_fn_011(void) {\n\treturn 11;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_011.c\n@@ seed_fn_011\n- \treturn 11;\n+ \treturn 12;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0012",
+  "language": "Python",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_012.py, change seed_fn_012 to return 13 instead of 12. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_012, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_012 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_012.py\n1:seed_fn_012",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_012.py<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_012.py\ndef seed_fn_012():\n\treturn 12\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_012.py\n@@ seed_fn_012\n- \treturn 12\n+ \treturn 13\n<|/patch|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0013",
+  "language": "Go",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_013.go, change seed_fn_013 to return 14 instead of 13. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_013, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_013 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_013.go\n1:seed_fn_013",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_013.go<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_013.go\npackage main\n\nfunc seed_fn_013() int { return 13 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_013.go\n@@ seed_fn_013\n- func seed_fn_013() int { return 13 }\n+ func seed_fn_013() int { return 14 }\n<|/patch|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0014",
+  "language": "Rust",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_014.rs, change seed_fn_014 to return 15 instead of 14. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_014, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_014 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_014.rs\n1:seed_fn_014",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_014.rs<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_014.rs\nfn seed_fn_014() -> i32 { 14 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_014.rs\n@@ seed_fn_014\n- fn seed_fn_014() -> i32 { 14 }\n+ fn seed_fn_014() -> i32 { 15 }\n<|/patch|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0015",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_015.c, change seed_fn_015 to return 16 instead of 15. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_015, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_015 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_015.c\n1:seed_fn_015",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_015.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_015.c\nint seed_fn_015(void) {\n\treturn 15;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_015.c\n@@ seed_fn_015\n- \treturn 15;\n+ \treturn 16;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0016",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_016.c, change seed_fn_016 to return 17 instead of 16. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_016, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_016 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_016.c\n1:seed_fn_016",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_016.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_016.c\nint seed_fn_016(void) {\n\treturn 16;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_016.c\n@@ seed_fn_016\n- \treturn 16;\n+ \treturn 17;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0017",
+  "language": "Python",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_017.py, change seed_fn_017 to return 18 instead of 17. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_017, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_017 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_017.py\n1:seed_fn_017",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_017.py<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_017.py\ndef seed_fn_017():\n\treturn 17\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_017.py\n@@ seed_fn_017\n- \treturn 17\n+ \treturn 18\n<|/patch|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0018",
+  "language": "Go",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_018.go, change seed_fn_018 to return 19 instead of 18. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_018, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_018 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_018.go\n1:seed_fn_018",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_018.go<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_018.go\npackage main\n\nfunc seed_fn_018() int { return 18 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_018.go\n@@ seed_fn_018\n- func seed_fn_018() int { return 18 }\n+ func seed_fn_018() int { return 19 }\n<|/patch|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0019",
+  "language": "Rust",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_019.rs, change seed_fn_019 to return 20 instead of 19. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_019, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_019 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_019.rs\n1:seed_fn_019",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_019.rs<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_019.rs\nfn seed_fn_019() -> i32 { 19 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_019.rs\n@@ seed_fn_019\n- fn seed_fn_019() -> i32 { 19 }\n+ fn seed_fn_019() -> i32 { 20 }\n<|/patch|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0020",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_020.c, change seed_fn_020 to return 21 instead of 20. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_020, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_020 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_020.c\n1:seed_fn_020",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_020.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_020.c\nint seed_fn_020(void) {\n\treturn 20;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_020.c\n@@ seed_fn_020\n- \treturn 20;\n+ \treturn 21;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0021",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_021.c, change seed_fn_021 to return 22 instead of 21. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_021, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_021 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_021.c\n1:seed_fn_021",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_021.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_021.c\nint seed_fn_021(void) {\n\treturn 21;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_021.c\n@@ seed_fn_021\n- \treturn 21;\n+ \treturn 22;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0022",
+  "language": "Python",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_022.py, change seed_fn_022 to return 23 instead of 22. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_022, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_022 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_022.py\n1:seed_fn_022",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_022.py<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_022.py\ndef seed_fn_022():\n\treturn 22\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_022.py\n@@ seed_fn_022\n- \treturn 22\n+ \treturn 23\n<|/patch|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0023",
+  "language": "Go",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_023.go, change seed_fn_023 to return 24 instead of 23. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_023, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_023 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_023.go\n1:seed_fn_023",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_023.go<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_023.go\npackage main\n\nfunc seed_fn_023() int { return 23 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_023.go\n@@ seed_fn_023\n- func seed_fn_023() int { return 23 }\n+ func seed_fn_023() int { return 24 }\n<|/patch|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0024",
+  "language": "Rust",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_024.rs, change seed_fn_024 to return 25 instead of 24. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_024, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_024 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_024.rs\n1:seed_fn_024",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_024.rs<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_024.rs\nfn seed_fn_024() -> i32 { 24 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_024.rs\n@@ seed_fn_024\n- fn seed_fn_024() -> i32 { 24 }\n+ fn seed_fn_024() -> i32 { 25 }\n<|/patch|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0025",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_025.c, change seed_fn_025 to return 26 instead of 25. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_025, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_025 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_025.c\n1:seed_fn_025",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_025.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_025.c\nint seed_fn_025(void) {\n\treturn 25;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_025.c\n@@ seed_fn_025\n- \treturn 25;\n+ \treturn 26;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0026",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_026.c, change seed_fn_026 to return 27 instead of 26. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_026, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_026 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_026.c\n1:seed_fn_026",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_026.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_026.c\nint seed_fn_026(void) {\n\treturn 26;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_026.c\n@@ seed_fn_026\n- \treturn 26;\n+ \treturn 27;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0027",
+  "language": "Python",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_027.py, change seed_fn_027 to return 28 instead of 27. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_027, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_027 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_027.py\n1:seed_fn_027",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_027.py<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_027.py\ndef seed_fn_027():\n\treturn 27\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_027.py\n@@ seed_fn_027\n- \treturn 27\n+ \treturn 28\n<|/patch|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0028",
+  "language": "Go",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_028.go, change seed_fn_028 to return 29 instead of 28. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_028, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_028 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_028.go\n1:seed_fn_028",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_028.go<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_028.go\npackage main\n\nfunc seed_fn_028() int { return 28 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_028.go\n@@ seed_fn_028\n- func seed_fn_028() int { return 28 }\n+ func seed_fn_028() int { return 29 }\n<|/patch|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0029",
+  "language": "Rust",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_029.rs, change seed_fn_029 to return 30 instead of 29. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_029, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_029 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_029.rs\n1:seed_fn_029",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_029.rs<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_029.rs\nfn seed_fn_029() -> i32 { 29 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_029.rs\n@@ seed_fn_029\n- fn seed_fn_029() -> i32 { 29 }\n+ fn seed_fn_029() -> i32 { 30 }\n<|/patch|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0030",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_030.c, change seed_fn_030 to return 31 instead of 30. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_030, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_030 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_030.c\n1:seed_fn_030",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_030.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_030.c\nint seed_fn_030(void) {\n\treturn 30;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_030.c\n@@ seed_fn_030\n- \treturn 30;\n+ \treturn 31;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0031",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_031.c, change seed_fn_031 to return 32 instead of 31. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_031, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_031 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_031.c\n1:seed_fn_031",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_031.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_031.c\nint seed_fn_031(void) {\n\treturn 31;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_031.c\n@@ seed_fn_031\n- \treturn 31;\n+ \treturn 32;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0032",
+  "language": "Python",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_032.py, change seed_fn_032 to return 33 instead of 32. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_032, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_032 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_032.py\n1:seed_fn_032",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_032.py<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_032.py\ndef seed_fn_032():\n\treturn 32\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_032.py\n@@ seed_fn_032\n- \treturn 32\n+ \treturn 33\n<|/patch|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0033",
+  "language": "Go",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_033.go, change seed_fn_033 to return 34 instead of 33. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_033, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_033 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_033.go\n1:seed_fn_033",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_033.go<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_033.go\npackage main\n\nfunc seed_fn_033() int { return 33 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_033.go\n@@ seed_fn_033\n- func seed_fn_033() int { return 33 }\n+ func seed_fn_033() int { return 34 }\n<|/patch|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0034",
+  "language": "Rust",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_034.rs, change seed_fn_034 to return 35 instead of 34. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_034, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_034 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_034.rs\n1:seed_fn_034",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_034.rs<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_034.rs\nfn seed_fn_034() -> i32 { 34 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_034.rs\n@@ seed_fn_034\n- fn seed_fn_034() -> i32 { 34 }\n+ fn seed_fn_034() -> i32 { 35 }\n<|/patch|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0035",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_035.c, change seed_fn_035 to return 36 instead of 35. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_035, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_035 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_035.c\n1:seed_fn_035",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_035.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_035.c\nint seed_fn_035(void) {\n\treturn 35;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_035.c\n@@ seed_fn_035\n- \treturn 35;\n+ \treturn 36;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0036",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_036.c, change seed_fn_036 to return 37 instead of 36. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_036, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_036 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_036.c\n1:seed_fn_036",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_036.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_036.c\nint seed_fn_036(void) {\n\treturn 36;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_036.c\n@@ seed_fn_036\n- \treturn 36;\n+ \treturn 37;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0037",
+  "language": "Python",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_037.py, change seed_fn_037 to return 38 instead of 37. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_037, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_037 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_037.py\n1:seed_fn_037",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_037.py<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_037.py\ndef seed_fn_037():\n\treturn 37\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_037.py\n@@ seed_fn_037\n- \treturn 37\n+ \treturn 38\n<|/patch|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0038",
+  "language": "Go",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_038.go, change seed_fn_038 to return 39 instead of 38. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_038, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_038 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_038.go\n1:seed_fn_038",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_038.go<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_038.go\npackage main\n\nfunc seed_fn_038() int { return 38 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_038.go\n@@ seed_fn_038\n- func seed_fn_038() int { return 38 }\n+ func seed_fn_038() int { return 39 }\n<|/patch|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0039",
+  "language": "Rust",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_039.rs, change seed_fn_039 to return 40 instead of 39. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_039, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_039 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_039.rs\n1:seed_fn_039",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_039.rs<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_039.rs\nfn seed_fn_039() -> i32 { 39 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_039.rs\n@@ seed_fn_039\n- fn seed_fn_039() -> i32 { 39 }\n+ fn seed_fn_039() -> i32 { 40 }\n<|/patch|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0040",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_040.c, change seed_fn_040 to return 41 instead of 40. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_040, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_040 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_040.c\n1:seed_fn_040",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_040.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_040.c\nint seed_fn_040(void) {\n\treturn 40;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_040.c\n@@ seed_fn_040\n- \treturn 40;\n+ \treturn 41;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0041",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_041.c, change seed_fn_041 to return 42 instead of 41. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_041, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_041 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_041.c\n1:seed_fn_041",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_041.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_041.c\nint seed_fn_041(void) {\n\treturn 41;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_041.c\n@@ seed_fn_041\n- \treturn 41;\n+ \treturn 42;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0042",
+  "language": "Python",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_042.py, change seed_fn_042 to return 43 instead of 42. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_042, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_042 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_042.py\n1:seed_fn_042",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_042.py<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_042.py\ndef seed_fn_042():\n\treturn 42\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_042.py\n@@ seed_fn_042\n- \treturn 42\n+ \treturn 43\n<|/patch|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0043",
+  "language": "Go",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_043.go, change seed_fn_043 to return 44 instead of 43. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_043, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_043 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_043.go\n1:seed_fn_043",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_043.go<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_043.go\npackage main\n\nfunc seed_fn_043() int { return 43 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_043.go\n@@ seed_fn_043\n- func seed_fn_043() int { return 43 }\n+ func seed_fn_043() int { return 44 }\n<|/patch|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0044",
+  "language": "Rust",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_044.rs, change seed_fn_044 to return 45 instead of 44. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_044, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_044 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_044.rs\n1:seed_fn_044",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_044.rs<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_044.rs\nfn seed_fn_044() -> i32 { 44 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_044.rs\n@@ seed_fn_044\n- fn seed_fn_044() -> i32 { 44 }\n+ fn seed_fn_044() -> i32 { 45 }\n<|/patch|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0045",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_045.c, change seed_fn_045 to return 46 instead of 45. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_045, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_045 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_045.c\n1:seed_fn_045",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_045.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_045.c\nint seed_fn_045(void) {\n\treturn 45;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_045.c\n@@ seed_fn_045\n- \treturn 45;\n+ \treturn 46;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0046",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_046.c, change seed_fn_046 to return 47 instead of 46. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_046, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_046 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_046.c\n1:seed_fn_046",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_046.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_046.c\nint seed_fn_046(void) {\n\treturn 46;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_046.c\n@@ seed_fn_046\n- \treturn 46;\n+ \treturn 47;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0047",
+  "language": "Python",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_047.py, change seed_fn_047 to return 48 instead of 47. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_047, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_047 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_047.py\n1:seed_fn_047",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_047.py<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_047.py\ndef seed_fn_047():\n\treturn 47\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_047.py\n@@ seed_fn_047\n- \treturn 47\n+ \treturn 48\n<|/patch|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0048",
+  "language": "Go",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_048.go, change seed_fn_048 to return 49 instead of 48. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_048, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_048 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_048.go\n1:seed_fn_048",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_048.go<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_048.go\npackage main\n\nfunc seed_fn_048() int { return 48 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_048.go\n@@ seed_fn_048\n- func seed_fn_048() int { return 48 }\n+ func seed_fn_048() int { return 49 }\n<|/patch|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0049",
+  "language": "Rust",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_049.rs, change seed_fn_049 to return 50 instead of 49. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_049, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_049 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_049.rs\n1:seed_fn_049",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_049.rs<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_049.rs\nfn seed_fn_049() -> i32 { 49 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_049.rs\n@@ seed_fn_049\n- fn seed_fn_049() -> i32 { 49 }\n+ fn seed_fn_049() -> i32 { 50 }\n<|/patch|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0050",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_050.c, change seed_fn_050 to return 51 instead of 50. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_050, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_050 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_050.c\n1:seed_fn_050",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_050.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_050.c\nint seed_fn_050(void) {\n\treturn 50;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_050.c\n@@ seed_fn_050\n- \treturn 50;\n+ \treturn 51;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0051",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_051.c, change seed_fn_051 to return 52 instead of 51. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_051, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_051 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_051.c\n1:seed_fn_051",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_051.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_051.c\nint seed_fn_051(void) {\n\treturn 51;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_051.c\n@@ seed_fn_051\n- \treturn 51;\n+ \treturn 52;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0052",
+  "language": "Python",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_052.py, change seed_fn_052 to return 53 instead of 52. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_052, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_052 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_052.py\n1:seed_fn_052",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_052.py<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_052.py\ndef seed_fn_052():\n\treturn 52\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_052.py\n@@ seed_fn_052\n- \treturn 52\n+ \treturn 53\n<|/patch|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0053",
+  "language": "Go",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_053.go, change seed_fn_053 to return 54 instead of 53. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_053, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_053 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_053.go\n1:seed_fn_053",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_053.go<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_053.go\npackage main\n\nfunc seed_fn_053() int { return 53 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_053.go\n@@ seed_fn_053\n- func seed_fn_053() int { return 53 }\n+ func seed_fn_053() int { return 54 }\n<|/patch|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0054",
+  "language": "Rust",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_054.rs, change seed_fn_054 to return 55 instead of 54. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_054, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_054 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_054.rs\n1:seed_fn_054",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_054.rs<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_054.rs\nfn seed_fn_054() -> i32 { 54 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_054.rs\n@@ seed_fn_054\n- fn seed_fn_054() -> i32 { 54 }\n+ fn seed_fn_054() -> i32 { 55 }\n<|/patch|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0055",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_055.c, change seed_fn_055 to return 56 instead of 55. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_055, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_055 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_055.c\n1:seed_fn_055",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_055.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_055.c\nint seed_fn_055(void) {\n\treturn 55;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_055.c\n@@ seed_fn_055\n- \treturn 55;\n+ \treturn 56;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0056",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_056.c, change seed_fn_056 to return 57 instead of 56. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_056, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_056 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_056.c\n1:seed_fn_056",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_056.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_056.c\nint seed_fn_056(void) {\n\treturn 56;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_056.c\n@@ seed_fn_056\n- \treturn 56;\n+ \treturn 57;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0057",
+  "language": "Python",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_057.py, change seed_fn_057 to return 58 instead of 57. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_057, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_057 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_057.py\n1:seed_fn_057",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_057.py<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_057.py\ndef seed_fn_057():\n\treturn 57\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_057.py\n@@ seed_fn_057\n- \treturn 57\n+ \treturn 58\n<|/patch|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0058",
+  "language": "Go",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_058.go, change seed_fn_058 to return 59 instead of 58. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_058, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_058 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_058.go\n1:seed_fn_058",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_058.go<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_058.go\npackage main\n\nfunc seed_fn_058() int { return 58 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_058.go\n@@ seed_fn_058\n- func seed_fn_058() int { return 58 }\n+ func seed_fn_058() int { return 59 }\n<|/patch|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0059",
+  "language": "Rust",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_059.rs, change seed_fn_059 to return 60 instead of 59. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_059, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_059 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_059.rs\n1:seed_fn_059",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_059.rs<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_059.rs\nfn seed_fn_059() -> i32 { 59 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_059.rs\n@@ seed_fn_059\n- fn seed_fn_059() -> i32 { 59 }\n+ fn seed_fn_059() -> i32 { 60 }\n<|/patch|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0060",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_060.c, change seed_fn_060 to return 61 instead of 60. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_060, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_060 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_060.c\n1:seed_fn_060",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_060.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_060.c\nint seed_fn_060(void) {\n\treturn 60;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_060.c\n@@ seed_fn_060\n- \treturn 60;\n+ \treturn 61;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0061",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_061.c, change seed_fn_061 to return 62 instead of 61. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_061, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_061 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_061.c\n1:seed_fn_061",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_061.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_061.c\nint seed_fn_061(void) {\n\treturn 61;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_061.c\n@@ seed_fn_061\n- \treturn 61;\n+ \treturn 62;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0062",
+  "language": "Python",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_062.py, change seed_fn_062 to return 63 instead of 62. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_062, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_062 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_062.py\n1:seed_fn_062",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_062.py<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_062.py\ndef seed_fn_062():\n\treturn 62\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_062.py\n@@ seed_fn_062\n- \treturn 62\n+ \treturn 63\n<|/patch|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0063",
+  "language": "Go",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_063.go, change seed_fn_063 to return 64 instead of 63. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_063, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_063 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_063.go\n1:seed_fn_063",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_063.go<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_063.go\npackage main\n\nfunc seed_fn_063() int { return 63 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_063.go\n@@ seed_fn_063\n- func seed_fn_063() int { return 63 }\n+ func seed_fn_063() int { return 64 }\n<|/patch|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0064",
+  "language": "Rust",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_064.rs, change seed_fn_064 to return 65 instead of 64. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_064, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_064 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_064.rs\n1:seed_fn_064",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_064.rs<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_064.rs\nfn seed_fn_064() -> i32 { 64 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_064.rs\n@@ seed_fn_064\n- fn seed_fn_064() -> i32 { 64 }\n+ fn seed_fn_064() -> i32 { 65 }\n<|/patch|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0065",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_065.c, change seed_fn_065 to return 66 instead of 65. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_065, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_065 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_065.c\n1:seed_fn_065",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_065.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_065.c\nint seed_fn_065(void) {\n\treturn 65;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_065.c\n@@ seed_fn_065\n- \treturn 65;\n+ \treturn 66;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0066",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_066.c, change seed_fn_066 to return 67 instead of 66. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_066, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_066 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_066.c\n1:seed_fn_066",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_066.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_066.c\nint seed_fn_066(void) {\n\treturn 66;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_066.c\n@@ seed_fn_066\n- \treturn 66;\n+ \treturn 67;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0067",
+  "language": "Python",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_067.py, change seed_fn_067 to return 68 instead of 67. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_067, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_067 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_067.py\n1:seed_fn_067",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_067.py<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_067.py\ndef seed_fn_067():\n\treturn 67\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_067.py\n@@ seed_fn_067\n- \treturn 67\n+ \treturn 68\n<|/patch|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0068",
+  "language": "Go",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_068.go, change seed_fn_068 to return 69 instead of 68. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_068, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_068 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_068.go\n1:seed_fn_068",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_068.go<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_068.go\npackage main\n\nfunc seed_fn_068() int { return 68 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_068.go\n@@ seed_fn_068\n- func seed_fn_068() int { return 68 }\n+ func seed_fn_068() int { return 69 }\n<|/patch|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0069",
+  "language": "Rust",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_069.rs, change seed_fn_069 to return 70 instead of 69. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_069, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_069 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_069.rs\n1:seed_fn_069",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_069.rs<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_069.rs\nfn seed_fn_069() -> i32 { 69 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_069.rs\n@@ seed_fn_069\n- fn seed_fn_069() -> i32 { 69 }\n+ fn seed_fn_069() -> i32 { 70 }\n<|/patch|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0070",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_070.c, change seed_fn_070 to return 71 instead of 70. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_070, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_070 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_070.c\n1:seed_fn_070",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_070.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_070.c\nint seed_fn_070(void) {\n\treturn 70;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_070.c\n@@ seed_fn_070\n- \treturn 70;\n+ \treturn 71;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0071",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_071.c, change seed_fn_071 to return 72 instead of 71. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_071, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_071 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_071.c\n1:seed_fn_071",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_071.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_071.c\nint seed_fn_071(void) {\n\treturn 71;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_071.c\n@@ seed_fn_071\n- \treturn 71;\n+ \treturn 72;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0072",
+  "language": "Python",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_072.py, change seed_fn_072 to return 73 instead of 72. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_072, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_072 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_072.py\n1:seed_fn_072",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_072.py<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_072.py\ndef seed_fn_072():\n\treturn 72\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_072.py\n@@ seed_fn_072\n- \treturn 72\n+ \treturn 73\n<|/patch|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0073",
+  "language": "Go",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_073.go, change seed_fn_073 to return 74 instead of 73. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_073, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_073 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_073.go\n1:seed_fn_073",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_073.go<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_073.go\npackage main\n\nfunc seed_fn_073() int { return 73 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_073.go\n@@ seed_fn_073\n- func seed_fn_073() int { return 73 }\n+ func seed_fn_073() int { return 74 }\n<|/patch|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0074",
+  "language": "Rust",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_074.rs, change seed_fn_074 to return 75 instead of 74. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_074, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_074 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_074.rs\n1:seed_fn_074",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_074.rs<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_074.rs\nfn seed_fn_074() -> i32 { 74 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_074.rs\n@@ seed_fn_074\n- fn seed_fn_074() -> i32 { 74 }\n+ fn seed_fn_074() -> i32 { 75 }\n<|/patch|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0075",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_075.c, change seed_fn_075 to return 76 instead of 75. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_075, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_075 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_075.c\n1:seed_fn_075",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_075.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_075.c\nint seed_fn_075(void) {\n\treturn 75;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_075.c\n@@ seed_fn_075\n- \treturn 75;\n+ \treturn 76;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0076",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_076.c, change seed_fn_076 to return 77 instead of 76. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_076, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_076 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_076.c\n1:seed_fn_076",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_076.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_076.c\nint seed_fn_076(void) {\n\treturn 76;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_076.c\n@@ seed_fn_076\n- \treturn 76;\n+ \treturn 77;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0077",
+  "language": "Python",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_077.py, change seed_fn_077 to return 78 instead of 77. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_077, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_077 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_077.py\n1:seed_fn_077",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_077.py<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_077.py\ndef seed_fn_077():\n\treturn 77\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_077.py\n@@ seed_fn_077\n- \treturn 77\n+ \treturn 78\n<|/patch|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0078",
+  "language": "Go",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_078.go, change seed_fn_078 to return 79 instead of 78. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_078, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_078 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_078.go\n1:seed_fn_078",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_078.go<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_078.go\npackage main\n\nfunc seed_fn_078() int { return 78 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_078.go\n@@ seed_fn_078\n- func seed_fn_078() int { return 78 }\n+ func seed_fn_078() int { return 79 }\n<|/patch|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0079",
+  "language": "Rust",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_079.rs, change seed_fn_079 to return 80 instead of 79. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_079, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_079 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_079.rs\n1:seed_fn_079",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_079.rs<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_079.rs\nfn seed_fn_079() -> i32 { 79 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_079.rs\n@@ seed_fn_079\n- fn seed_fn_079() -> i32 { 79 }\n+ fn seed_fn_079() -> i32 { 80 }\n<|/patch|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0080",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_080.c, change seed_fn_080 to return 81 instead of 80. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_080, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_080 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_080.c\n1:seed_fn_080",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_080.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_080.c\nint seed_fn_080(void) {\n\treturn 80;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_080.c\n@@ seed_fn_080\n- \treturn 80;\n+ \treturn 81;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0081",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_081.c, change seed_fn_081 to return 82 instead of 81. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_081, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_081 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_081.c\n1:seed_fn_081",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_081.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_081.c\nint seed_fn_081(void) {\n\treturn 81;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_081.c\n@@ seed_fn_081\n- \treturn 81;\n+ \treturn 82;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0082",
+  "language": "Python",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_082.py, change seed_fn_082 to return 83 instead of 82. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_082, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_082 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_082.py\n1:seed_fn_082",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_082.py<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_082.py\ndef seed_fn_082():\n\treturn 82\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_082.py\n@@ seed_fn_082\n- \treturn 82\n+ \treturn 83\n<|/patch|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0083",
+  "language": "Go",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_083.go, change seed_fn_083 to return 84 instead of 83. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_083, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_083 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_083.go\n1:seed_fn_083",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_083.go<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_083.go\npackage main\n\nfunc seed_fn_083() int { return 83 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_083.go\n@@ seed_fn_083\n- func seed_fn_083() int { return 83 }\n+ func seed_fn_083() int { return 84 }\n<|/patch|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0084",
+  "language": "Rust",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_084.rs, change seed_fn_084 to return 85 instead of 84. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_084, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_084 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_084.rs\n1:seed_fn_084",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_084.rs<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_084.rs\nfn seed_fn_084() -> i32 { 84 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_084.rs\n@@ seed_fn_084\n- fn seed_fn_084() -> i32 { 84 }\n+ fn seed_fn_084() -> i32 { 85 }\n<|/patch|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0085",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_085.c, change seed_fn_085 to return 86 instead of 85. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_085, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_085 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_085.c\n1:seed_fn_085",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_085.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_085.c\nint seed_fn_085(void) {\n\treturn 85;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_085.c\n@@ seed_fn_085\n- \treturn 85;\n+ \treturn 86;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0086",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_086.c, change seed_fn_086 to return 87 instead of 86. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_086, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_086 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_086.c\n1:seed_fn_086",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_086.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_086.c\nint seed_fn_086(void) {\n\treturn 86;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_086.c\n@@ seed_fn_086\n- \treturn 86;\n+ \treturn 87;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0087",
+  "language": "Python",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_087.py, change seed_fn_087 to return 88 instead of 87. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_087, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_087 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_087.py\n1:seed_fn_087",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_087.py<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_087.py\ndef seed_fn_087():\n\treturn 87\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_087.py\n@@ seed_fn_087\n- \treturn 87\n+ \treturn 88\n<|/patch|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0088",
+  "language": "Go",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_088.go, change seed_fn_088 to return 89 instead of 88. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_088, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_088 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_088.go\n1:seed_fn_088",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_088.go<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_088.go\npackage main\n\nfunc seed_fn_088() int { return 88 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_088.go\n@@ seed_fn_088\n- func seed_fn_088() int { return 88 }\n+ func seed_fn_088() int { return 89 }\n<|/patch|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0089",
+  "language": "Rust",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_089.rs, change seed_fn_089 to return 90 instead of 89. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_089, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_089 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_089.rs\n1:seed_fn_089",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_089.rs<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_089.rs\nfn seed_fn_089() -> i32 { 89 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_089.rs\n@@ seed_fn_089\n- fn seed_fn_089() -> i32 { 89 }\n+ fn seed_fn_089() -> i32 { 90 }\n<|/patch|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0090",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_090.c, change seed_fn_090 to return 91 instead of 90. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_090, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_090 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_090.c\n1:seed_fn_090",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_090.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_090.c\nint seed_fn_090(void) {\n\treturn 90;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_090.c\n@@ seed_fn_090\n- \treturn 90;\n+ \treturn 91;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0091",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_091.c, change seed_fn_091 to return 92 instead of 91. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_091, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_091 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_091.c\n1:seed_fn_091",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_091.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_091.c\nint seed_fn_091(void) {\n\treturn 91;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_091.c\n@@ seed_fn_091\n- \treturn 91;\n+ \treturn 92;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0092",
+  "language": "Python",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_092.py, change seed_fn_092 to return 93 instead of 92. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_092, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_092 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_092.py\n1:seed_fn_092",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_092.py<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_092.py\ndef seed_fn_092():\n\treturn 92\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_092.py\n@@ seed_fn_092\n- \treturn 92\n+ \treturn 93\n<|/patch|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0093",
+  "language": "Go",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_093.go, change seed_fn_093 to return 94 instead of 93. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_093, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_093 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_093.go\n1:seed_fn_093",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_093.go<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_093.go\npackage main\n\nfunc seed_fn_093() int { return 93 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_093.go\n@@ seed_fn_093\n- func seed_fn_093() int { return 93 }\n+ func seed_fn_093() int { return 94 }\n<|/patch|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0094",
+  "language": "Rust",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_094.rs, change seed_fn_094 to return 95 instead of 94. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_094, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_094 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_094.rs\n1:seed_fn_094",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_094.rs<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_094.rs\nfn seed_fn_094() -> i32 { 94 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_094.rs\n@@ seed_fn_094\n- fn seed_fn_094() -> i32 { 94 }\n+ fn seed_fn_094() -> i32 { 95 }\n<|/patch|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0095",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_095.c, change seed_fn_095 to return 96 instead of 95. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_095, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_095 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_095.c\n1:seed_fn_095",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_095.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_095.c\nint seed_fn_095(void) {\n\treturn 95;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_095.c\n@@ seed_fn_095\n- \treturn 95;\n+ \treturn 96;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0096",
+  "language": "C",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_096.c, change seed_fn_096 to return 97 instead of 96. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_096, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_096 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_096.c\n1:seed_fn_096",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_096.c<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_096.c\nint seed_fn_096(void) {\n\treturn 96;\n}\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_096.c\n@@ seed_fn_096\n- \treturn 96;\n+ \treturn 97;\n<|/patch|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cc -fsyntax-only<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0097",
+  "language": "Python",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_097.py, change seed_fn_097 to return 1 instead of 0. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_097, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_097 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_097.py\n1:seed_fn_097",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_097.py<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_097.py\ndef seed_fn_097():\n\treturn 0\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_097.py\n@@ seed_fn_097\n- \treturn 0\n+ \treturn 1\n<|/patch|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>python -m unittest<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0098",
+  "language": "Go",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In seed_fn_098.go, change seed_fn_098 to return 2 instead of 1. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_098, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_098 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_098.go\n1:seed_fn_098",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>seed_fn_098.go<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "seed_fn_098.go\npackage main\n\nfunc seed_fn_098() int { return 1 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>seed_fn_098.go\n@@ seed_fn_098\n- func seed_fn_098() int { return 1 }\n+ func seed_fn_098() int { return 2 }\n<|/patch|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>go test ./...<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ },
+ {
+  "id": "hand_0099",
+  "language": "Rust",
+  "source": "hand_authored",
+  "verified_build": false,
+  "verified_tests": false,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are Kontur. Emit only valid Kontur Telegraf. Before <|patch|> first run <|peek|>. Keep patches short, patch by anchors, then <|build|>. Escape raw reserved tokens inside payloads."
+   },
+   {
+    "role": "user",
+    "content": "In src/seed_fn_099.rs, change seed_fn_099 to return 3 instead of 2. Keep everything else unchanged."
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>Locate seed_fn_099, read it, change return value by one, run tests.<|/think|>\n<|grep|>seed_fn_099 .<|/grep|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_099.rs\n1:seed_fn_099",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|peek|>src/seed_fn_099.rs<|/peek|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "src/seed_fn_099.rs\nfn seed_fn_099() -> i32 { 2 }\n",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|patch|>src/seed_fn_099.rs\n@@ seed_fn_099\n- fn seed_fn_099() -> i32 { 2 }\n+ fn seed_fn_099() -> i32 { 3 }\n<|/patch|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "patch applied\nbuild ok",
+    "ok": true
+   },
+   {
+    "role": "assistant",
+    "content": "<|think|>The minimal patch was applied and build/test command ran.<|/think|>\n<|build|>cargo check<|/build|>"
+   },
+   {
+    "role": "tool_result",
+    "content": "ok",
+    "ok": true
+   }
+  ],
+  "notes": "Repo-authored seed trajectory; build/test verification pending."
+ }
+]

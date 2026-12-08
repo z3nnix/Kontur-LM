@@ -148,7 +148,7 @@ def train(args):
 		resume_candidates.append(latest)
 	resume_meta = None
 	resume_from = None
-	if args.auto_resume:
+	if args.auto_resume and resume_candidates:
 		for candidate in reversed(resume_candidates):
 			try:
 				meta = load_checkpoint(candidate, model, opt, map_location=dev, require_tok_version=True, tokenizer_tok_version=version, shard_manifest=shard_manifest)
