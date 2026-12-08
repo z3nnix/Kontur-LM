@@ -3,8 +3,10 @@ import glob
 import json
 import math
 import os
+import re
 import sys
 import time
+from datetime import datetime
 
 import numpy as np
 import torch
@@ -50,6 +52,50 @@ def _warmup_cosine(step, warmup, total, base_lr, end_lr):
 	prog = (step - warmup) / max(1, total - warmup)
 	prog = min(1.0, max(0.0, prog))
 	return end_lr + 0.5 * (base_lr - end_lr) * (1.0 + math.cos(math.pi * prog))
+
+_DURATION_RE = re.compile(r"^(\d+(?:\.\d+)?)([smhd]?)$", re.IGNORECASE)
+_DURATION_UNITS = {"": 1.0, "s": 1.0, "m": 60.0, "h": 3600.0, "d": 86400.0}
+
+def _duration_seconds(value):
+	value = str(value).strip().lower()
+	m = _DURATION_RE.match(value)
+	if not m:
+		raise ValueError("bad duration %r; use 30s, 20m, 1h, 1d or seconds" % value)
+	return float(m.group(1)) * _DURATION_UNITS[m.group(2)]
+
+def _parse_stop_at(value, now=None):
+	if value is None or str(value).strip() == "":
+		return None
+	v = str(value).strip()
+	if v.lower() in ("none", "never", "false", "off"):
+		return None
+	try:
+		return float(v)
+	except ValueError:
+		pass
+	if v.startswith("+"):
+		now = time.time() if now is None else now
+		return now + _duration_seconds(v[1:])
+	dt = datetime.fromisoformat(v.replace("Z", "+00:00"))
+	if dt.tzinfo is None:
+		dt = dt.replace(tzinfo=datetime.now().astimezone().tzinfo)
+	return dt.timestamp()
+
+def _session_deadline(args, start_time):
+	deadlines = []
+	if getattr(args, "max_hours", None):
+		deadlines.append(start_time + float(args.max_hours) * 3600.0)
+	if getattr(args, "stop_at", None):
+		stop_at = _parse_stop_at(args.stop_at, now=start_time)
+		if stop_at is not None:
+			deadlines.append(stop_at)
+	return min(deadlines) if deadlines else None
+
+def _time_budget_reached(deadline, margin_seconds=0.0, now=None):
+	if deadline is None:
+		return False
+	now = time.time() if now is None else now
+	return now + margin_seconds >= deadline
 
 def _state_norm(model, seq_len=4):
 	if not model.blocks:
@@ -97,17 +143,33 @@ def train(args):
 	tokens_done = 0
 	latest = os.path.join(args.out, "latest.pt")
 	ckpts = list_checkpoints(args.out)
-	resume_path = ckpts[-1] if ckpts else (latest if os.path.exists(latest) else None)
-	if args.auto_resume and resume_path:
-		meta = load_checkpoint(resume_path, model, opt, map_location=dev, require_tok_version=True, tokenizer_tok_version=version, shard_manifest=shard_manifest)
-		start_step = meta.get("step", 0)
-		start_shard = meta.get("shard_index", 0)
-		start_offset = meta.get("shard_offset", 0)
-		tokens_done = meta.get("tokens", 0)
+	resume_candidates = list(ckpts)
+	if os.path.exists(latest):
+		resume_candidates.append(latest)
+	resume_meta = None
+	resume_from = None
+	if args.auto_resume:
+		for candidate in reversed(resume_candidates):
+			try:
+				meta = load_checkpoint(candidate, model, opt, map_location=dev, require_tok_version=True, tokenizer_tok_version=version, shard_manifest=shard_manifest)
+				resume_meta = meta
+				resume_from = candidate
+				break
+			except Exception as e:
+				print(json.dumps({"event": "checkpoint_corrupt", "path": candidate, "error": str(e)[:500], "fallback": "older checkpoint"}, ensure_ascii=False), flush=True)
+	elif getattr(args, "resume_from", None):
+		meta = load_checkpoint(args.resume_from, model, None, map_location=dev, restore_rng=False, require_tok_version=True, tokenizer_tok_version=version, shard_manifest=shard_manifest)
+		print(json.dumps({"event": "warm_start", "path": args.resume_from, "source_step": meta.get("step", 0), "tok_version": version[:12]}, ensure_ascii=False), flush=True)
+	if resume_meta:
+		start_step = resume_meta.get("step", 0)
+		start_shard = resume_meta.get("shard_index", 0)
+		start_offset = resume_meta.get("shard_offset", 0)
+		tokens_done = resume_meta.get("tokens", 0)
+		print(json.dumps({"event": "resume", "path": resume_from, "step": start_step, "shard_index": start_shard, "shard_offset": start_offset, "tokens": tokens_done}, ensure_ascii=False), flush=True)
 
 	total_steps = max(1, int(args.tokens_total // (args.seq_len * args.micro_batch * args.accum)))
 	nparams = sum(p.numel() for p in model.parameters())
-	print(json.dumps({"event": "start", "nparams": nparams, "n_vocab": n_vocab, "tok_version": version[:12], "total_steps": total_steps, "resume_step": start_step, "resume_shard": start_shard, "device": dev, "amp_bf16": args.amp_bf16, "fp32_master": True, "fp32_adamw": True, "accumulation": args.accum, "activation_checkpointing": args.activation_checkpointing, "foreach": False, "distillation": "not_implemented_CE_only", "allow_neg_eigval": args.allow_neg_eigval, "stable_gdn2": "not_integrated"}, ensure_ascii=False))
+	print(json.dumps({"event": "start", "nparams": nparams, "n_vocab": n_vocab, "tok_version": version[:12], "total_steps": total_steps, "resume_step": start_step, "resume_shard": start_shard, "device": dev, "amp_bf16": args.amp_bf16, "fp32_master": True, "fp32_adamw": True, "accumulation": args.accum, "activation_checkpointing": args.activation_checkpointing, "foreach": False, "distillation": "not_implemented_CE_only", "allow_neg_eigval": args.allow_neg_eigval, "stable_gdn2": "not_integrated", "session_deadline": _session_deadline(args, time.time()), "stop_margin_minutes": getattr(args, "stop_margin_minutes", 20.0), "checkpoint_verify": True}, ensure_ascii=False))
 
 	data_iter = iterate_shards(args.shards, args.seq_len, args.micro_batch, n_vocab, start_shard=start_shard, start_offset=start_offset)
 
@@ -118,29 +180,49 @@ def train(args):
 	step = start_step
 	last_ckpt = time.time()
 	t_start = time.time()
+	t_session = t_start
+	last_checkpoint_step = -1
+	session_deadline = _session_deadline(args, t_session)
+	margin_seconds = float(getattr(args, "stop_margin_minutes", 20.0)) * 60.0
+	stop_reason = "done"
 	n_tok_window = 0
 	amp_dtype = torch.bfloat16 if args.amp_bf16 else torch.float32
 
-	def maybe_checkpoint(force=False):
-		nonlocal last_ckpt
+	def maybe_checkpoint(force=False, reason="scheduled"):
+		nonlocal last_ckpt, last_checkpoint_step
 		now = time.time()
 		due_minutes = args.ckpt_every_minutes > 0 and (now - last_ckpt) >= args.ckpt_every_minutes * 60
 		due_steps = args.ckpt_every_steps > 0 and step % args.ckpt_every_steps == 0
 		if not (force or due_minutes or due_steps):
 			return
+		if force and last_checkpoint_step == step:
+			return
 		path = os.path.join(args.out, "ckpt_%08d.pt" % step)
+		save_t0 = time.time()
 		save_checkpoint(path, model, opt, step=step, shard_index=cur_shard, shard_offset=cur_offset, tokens=tokens_done, tok_version=version, config=vars(args), mup="muP-width-v2")
+		checkpoint_dt = time.time() - save_t0
+		try:
+			checkpoint_bytes = os.path.getsize(path)
+		except OSError:
+			checkpoint_bytes = 0
+		norm_t0 = time.time()
+		s_norm = _state_norm(model, 4096)
+		norm_dt = time.time() - norm_t0
 		files = list_checkpoints(args.out)
 		keep = max(1, args.keep)
 		while len(files) > keep:
 			os.remove(files.pop(0))
 		last_ckpt = now
-		print(json.dumps({"event": "checkpoint", "step": step, "tokens": tokens_done, "path": path, "tok_version": version[:12], "S_norm_4k": _state_norm(model, 4096)}))
+		last_checkpoint_step = step
+		print(json.dumps({"event": "checkpoint", "step": step, "tokens": tokens_done, "path": path, "tok_version": version[:12], "S_norm_4k": s_norm, "reason": reason, "checkpoint_bytes": checkpoint_bytes, "checkpoint_seconds": round(checkpoint_dt, 3), "checkpoint_mb_per_s": round((checkpoint_bytes / 1e6) / max(1e-6, checkpoint_dt), 3), "s_norm_seconds": round(norm_dt, 3), "wall_seconds": round(time.time() - t_session, 3), "keep": keep}, ensure_ascii=False), flush=True)
 
 	cur_shard = start_shard
 	cur_offset = start_offset
 	model.train()
 	while step < total_steps:
+		if _time_budget_reached(session_deadline, margin_seconds):
+			stop_reason = "time_budget"
+			break
 		lr = _warmup_cosine(step, args.warmup, total_steps, args.lr, args.end_lr)
 		set_lr(lr)
 		opt.zero_grad(set_to_none=True)
@@ -167,16 +249,16 @@ def train(args):
 		grad_norm = torch.nn.utils.clip_grad_norm_(model.parameters(), args.grad_clip)
 		opt.step()
 		step += 1
-		maybe_checkpoint()
-
+		maybe_checkpoint(reason="scheduled")
+	
 		if step % args.log_every == 0:
 			dt = max(1e-6, time.time() - t_start)
 			print(json.dumps({"event": "log", "step": step, "loss": loss_val / max(1, n_micro), "lr": lr, "grad_norm": float(grad_norm), "tokens": tokens_done, "tokens_per_sec": n_tok_window / dt, "S_norm": _state_norm(model), "peak_mem_gb": round(torch.cuda.max_memory_allocated() / 1e9, 3)}))
 			t_start = time.time()
 			n_tok_window = 0
 
-	maybe_checkpoint(force=True)
-	print(json.dumps({"event": "done", "step": step, "tokens": tokens_done, "tok_version": version[:12]}))
+	maybe_checkpoint(force=True, reason=stop_reason)
+	print(json.dumps({"event": "done", "step": step, "tokens": tokens_done, "tok_version": version[:12], "stop_reason": stop_reason, "steps_remaining": max(0, total_steps - step), "wall_seconds": round(time.time() - t_session, 3), "session_deadline": session_deadline, "margin_seconds": margin_seconds}, ensure_ascii=False), flush=True)
 
 def _offline_dry_run(work):
 	work = os.path.abspath(work)
@@ -306,6 +388,10 @@ def main():
 	ap.add_argument("--keep", type=int, default=2)
 	ap.add_argument("--auto-resume", action="store_true", default=True)
 	ap.add_argument("--no-auto-resume", dest="auto_resume", action="store_false")
+	ap.add_argument("--resume-from", default=None)
+	ap.add_argument("--max-hours", type=float, default=None)
+	ap.add_argument("--stop-at", default=None)
+	ap.add_argument("--stop-margin-minutes", type=float, default=20.0)
 	ap.add_argument("--log-every", type=int, default=10)
 	ap.add_argument("--seed", type=int, default=0)
 	if pre_args.config:

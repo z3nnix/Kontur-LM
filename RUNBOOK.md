@@ -80,6 +80,39 @@
 | Loss растёт после resume | сверить `step/tokens/shard_offset`, проверить `tok_version` |
 | Телеграф невалиден | валидатор + повтор; FSM только после MVP |
 
+## Portable launcher (Colab / любой GPU-сервис)
+
+Одношаговый запуск с пустого runtime; **ничего локального не нужно**, кроме `HF_TOKEN`.
+
+```bash
+git clone https://github.com/z3nnix/Kontur-LM.git /content/kontur
+python /content/kontur/kontur-core/kontur_launch.py \
+  --repo-dir /content/kontur \
+  --work-dir /content/drive/MyDrive/kontur \
+  --session-hours 11 \
+  --stop-margin-minutes 20
+```
+
+Любая persistent dir подойдёт; на Colab `work-dir` можно не задавать - будет `/content/drive/MyDrive/kontur`.
+
+Что делает `kontur_launch.py`:
+1. `pip install` pinned (`tokenizers==0.23.3`, `datasets==5.2.0`, `einops`, `pyyaml`, `flash-linear-attention==0.6.1`); `--skip-pip`; `--install-torch`.
+2. `HF_TOKEN` из env / Colab Secrets / `kontur-core/.env` (**в git не коммитится, в логи не печатается**).
+3. Colab Drive mount; `OUT_DRIVE` / `KONTUR_HOME`; `HF_HOME`; `PYTORCH_ALLOC_CONF`.
+4. `HF_HUB_DOWNLOAD_TIMEOUT`, `HF_HUB_ETAG_TIMEOUT`.
+5. Data button A → `_colab_setup`: `kontur-tok.json`, shards, holdout, `manifest`, `state`, `data_report`, `required` source checks; `--data-tokens 1e10`; `--sample-docs`; `--no-rebuild-tokenizer`; `--force-tokenizer`; `--no-data`.
+6. Pretrain button B → resolved `kontur-0.3b` config on persistent dir; `tokens_total` (по умолчанию 2B); `tokens_total` override `--tokens-total`; `shards`, `kontur_tok`, `out`, `allow_neg_eigval`, `auto_resume`, `max_hours`, `stop_margin_minutes`, `ckpt_every_minutes`, `keep`.
+7. `--session-hours` per session (default 11); `train_phase2 --max-hours`; **checkpoint + clean stop ~`stop-margin-minutes` (default 20) before session end**; `stop_reason=time_budget`; `checkpoint_seconds`, `checkpoint_mb_per_s`, `checkpoint_bytes`, `S_norm_4k`; corrupt checkpoint → older checkpoint; `latest.pt` / `ckpt_*.pt`.
+8. `--resume-from <checkpoint>` warm-start model only; `--no-auto-resume`; re-run cell/script to continue.
+
+**Repo-clone wrappers:** `kontur_run.sh`; `kontur-core/kontur_colab_one_click.ipynb`.
+
+**Train hardening CLI:** `--max-hours`, `--stop-at` (`+11h`, epoch seconds, ISO time, `none`), `--stop-margin-minutes`, `--resume-from`, `--keep`, `--ckpt-every-minutes`, `--ckpt-every-steps`, `--max-hours`. Checkpoint write atomic `.tmp` + `os.replace` + `fsync` + non-empty check; `checkpoint_version`; `tok_version`; `shard_manifest`; `mup`; `S_norm_4k`.
+
+**Session scheduling:** split `tokens_total` across N sessions by re-running; `max_hours` per session; `stop_at` explicit; checkpoint cadence shorter than session; ~12h Colab; **no background**; `S_norm_4k`; `‖S_t‖` recovery; holdout `data_report`; budget `keep`, `shard` reuse (`_colab_setup` resume; `total_tokens` grow without rewriting shards).
+
+**Other services:** `service=local`, persistent volume `WORK_DIR`, CUDA required by `Kontur-Core`; `HF_HOME` persistent; `torch`, `triton`, `fla`; no Colab-specific paths unless `work_dir=/content/...`. `--clone` + `--clone-dir`; `REPO_URL`; `REPO_DIR`.
+
 ## Приёмка MVP
 
 - holdout CE/perplexity в отчёте;

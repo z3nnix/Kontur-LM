@@ -36,6 +36,7 @@ def assert_tok_version_match(saved_tok_version, shard_manifest=None, tokenizer_t
 
 def save_checkpoint(path, model, optimizer=None, step=0, scheduler=None, shard_index=0, shard_offset=0, tokens=0, tok_version=None, config=None, mup=None):
 	state = {
+		"checkpoint_version": 1,
 		"model": model.state_dict(),
 		"step": step,
 		"shard_index": shard_index,
@@ -54,7 +55,14 @@ def save_checkpoint(path, model, optimizer=None, step=0, scheduler=None, shard_i
 	os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
 	tmp = path + ".tmp"
 	torch.save(state, tmp)
+	fd = os.open(tmp, os.O_RDWR)
+	try:
+		os.fsync(fd)
+	finally:
+		os.close(fd)
 	os.replace(tmp, path)
+	if os.path.getsize(path) <= 0:
+		raise RuntimeError("checkpoint write produced empty file: %s" % path)
 	return path
 
 def load_checkpoint(path, model, optimizer=None, scheduler=None, map_location="cpu", restore_rng=True, require_tok_version=False, tokenizer_tok_version=None, shard_manifest=None, shard_dir=None):
